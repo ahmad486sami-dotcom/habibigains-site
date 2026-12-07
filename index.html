@@ -3,339 +3,569 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Habibi Gains – the calorie and gym tracker made for how the Gulf eats</title>
-<meta name="description" content="Free on the App Store. Log machboos, karak and shawarma in seconds, plan cheat meals and workouts with friends and keep your streak. Arabic and English.">
+<title>Habibi Gains – every bite counts, every set counts</title>
+<meta name="description" content="The free calorie and gym tracker made for the Gulf. Log karak, shawarma and harees in seconds, track every set, race your friends on steps and keep your streak. Arabic and English.">
 <link rel="canonical" href="https://habibigains.store/">
-<meta property="og:title" content="Habibi Gains">
-<meta property="og:description" content="The calorie and gym tracker made for how the Gulf eats. Free on the App Store.">
+<meta property="og:title" content="Habibi Gains – every bite counts, every set counts">
+<meta property="og:description" content="The calorie and gym tracker made for the Gulf. Free on the App Store, in Arabic and English.">
 <meta property="og:url" content="https://habibigains.store/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://habibigains.store/logo.png">
-<meta name="theme-color" content="#000000">
-<link rel="icon" href="/favicon.svg">
-<link rel="apple-touch-icon" href="/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#5B2EFF">
+<link rel="icon" href="favicon.svg">
+<link rel="apple-touch-icon" href="logo.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"MobileApplication","name":"Habibi Gains","operatingSystem":"iOS","applicationCategory":"HealthApplication","url":"https://habibigains.store/","image":"https://habibigains.store/logo.png","inLanguage":["en","ar"],"offers":{"@type":"Offer","price":"0","priceCurrency":"AED"},"sameAs":["https://www.instagram.com/habibigains.app/","https://www.tiktok.com/@habibigains.app"]}
+{"@context":"https://schema.org","@type":"MobileApplication","name":"Habibi Gains","operatingSystem":"iOS","applicationCategory":"HealthApplication","url":"https://habibigains.store/","image":"https://habibigains.store/logo.png","inLanguage":["en","ar"],"offers":{"@type":"Offer","price":"0","priceCurrency":"AED"},"publisher":{"@type":"Organization","name":"Habibi Gains","email":"hello@habibigains.store","address":{"@type":"PostalAddress","addressLocality":"Abu Dhabi","addressCountry":"AE"}},"sameAs":["https://www.instagram.com/habibigains.app/","https://www.tiktok.com/@habibigains.app"]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Readex+Pro:wght@300;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#000;--paper:#F5F5F2;--mute:#8E9297;--line:#1E2023;--raise:#0E0F11;--gold:#D6B46A;--gold-hi:#F0D9A6;--display:"Space Grotesk",system-ui,sans-serif;--sans:"Inter",system-ui,sans-serif;--ar:"Readex Pro",system-ui,sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--ink);scroll-behavior:smooth;overflow-x:clip}
-body{background:var(--ink);color:var(--paper);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:6px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
-.d{font-family:var(--display);letter-spacing:-.035em;line-height:.92;font-weight:700}
-
-/* nav */
-nav{position:sticky;top:0;z-index:10;background:rgba(0,0,0,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.brand{display:flex;align-items:center;gap:12px;font:700 18px var(--display);letter-spacing:-.01em}
-.mark{width:34px;height:34px;border-radius:9px;background:#000;border:1px solid #2a2c30;display:grid;place-items:center}
-.links{display:flex;gap:30px;align-items:center;font-size:15px;color:#c9ccd0}
-.links a:hover{color:var(--paper)}
-.lang{font-family:var(--ar);font-size:15px}
-
-/* buttons */
-.store{display:inline-flex;align-items:center;gap:12px;background:var(--paper);color:#000;border-radius:14px;padding:12px 22px 12px 18px;transition:transform .15s}
-.store:hover{transform:translateY(-2px)}
-.store small{display:block;font-size:11px;line-height:1.1;letter-spacing:.01em}
-.store b{display:block;font:600 20px/1.1 var(--display);letter-spacing:-.02em}
-.store.ghost{background:transparent;color:var(--mute);border:1px solid var(--line);cursor:default}
-.store.ghost:hover{transform:none}
-.nav-cta{background:var(--paper);color:#000;border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px}
-
-/* hero */
-.hero{position:relative;padding:96px 0 40px;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
-.hero h1{font-size:clamp(64px,10.5vw,148px)}
-.hero h1 span{display:block}
-.hero h1 .g{color:var(--gold)}
-.ar-line{font:300 clamp(26px,3vw,40px)/1.3 var(--ar);color:#c9ccd0;margin-top:26px;direction:rtl;text-align:left}
-.lede{max-width:520px;color:#b9bcc0;font-size:19px;margin-top:22px}
-.ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
-.facts{display:flex;gap:44px;margin-top:56px;padding-top:28px;border-top:1px solid var(--line);max-width:560px}
-.facts b{display:block;font:700 26px var(--display);letter-spacing:-.02em}
-.facts span{color:var(--mute);font-size:14px}
-
-/* phone */
-.phone{justify-self:center;width:330px;aspect-ratio:9/19.3;border-radius:52px;background:#050506;border:1px solid #2b2d31;box-shadow:0 0 0 10px #0c0d0f,0 0 0 11px #26282c,0 60px 120px -30px rgba(214,180,106,.25);padding:20px 18px;position:relative;transform:rotate(-3deg)}
-.phone:before{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:96px;height:28px;border-radius:20px;background:#000}
-.scr{height:100%;display:flex;flex-direction:column;gap:12px;padding-top:30px}
-.scr .top{display:flex;justify-content:space-between;align-items:center}
-.scr .hi{font:700 22px var(--display);letter-spacing:-.02em}
-.flame{font:600 14px var(--display);background:#17181b;border-radius:999px;padding:5px 11px;color:var(--gold-hi)}
-.ringbox{background:#0d0e10;border:1px solid #1b1d20;border-radius:26px;padding:18px;display:flex;align-items:center;gap:16px}
-.ring{width:118px;height:118px;position:relative;flex:none}
-.ring svg{transform:rotate(-90deg)}
-.ring .arc{stroke-dasharray:327;stroke-dashoffset:327;animation:fill 1.8s cubic-bezier(.2,.8,.2,1) .4s forwards}
-@keyframes fill{to{stroke-dashoffset:110}}
-.ring .n{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.ring .n b{font:700 28px var(--display);letter-spacing:-.03em}
-.ring .n i{font-style:normal;font-size:11px;color:var(--mute)}
-.macros{display:grid;gap:9px;flex:1;font-size:12px;color:var(--mute)}
-.macros div{display:flex;justify-content:space-between}
-.macros em{font-style:normal;color:var(--paper);font-weight:600}
-.bar{height:4px;background:#1d1f22;border-radius:4px;margin-top:4px}
-.bar i{display:block;height:100%;border-radius:4px;background:var(--paper)}
-.meal{display:flex;justify-content:space-between;align-items:center;background:#0d0e10;border:1px solid #1b1d20;border-radius:18px;padding:12px 14px;font-size:13px}
-.meal b{font-weight:600}
-.meal span{color:var(--mute)}
-.steps{background:#0d0e10;border:1px solid #1b1d20;border-radius:18px;padding:12px 14px;font-size:12px;color:var(--mute)}
-.steps b{color:var(--paper);font-weight:600}
-
-/* menu section */
-section{padding:130px 0}
-.kicker{color:var(--gold);font:500 15px var(--display);letter-spacing:.01em;margin-bottom:18px}
-.h2{font-size:clamp(44px,6vw,84px)}
-.sub{color:#b9bcc0;font-size:19px;max-width:560px;margin-top:22px}
-.menu{margin-top:70px;display:grid;grid-template-columns:1fr 1fr;column-gap:80px;border-top:1px solid var(--line)}
-.dish{display:flex;align-items:baseline;gap:14px;padding:22px 0;border-bottom:1px solid var(--line)}
-.dish .nm{font:500 24px var(--display);letter-spacing:-.02em;white-space:nowrap}
-.dish .ar{font:300 18px var(--ar);color:var(--mute);white-space:nowrap}
-.dish .dots{flex:1;border-bottom:1px dotted #3a3d42;transform:translateY(-6px)}
-.dish .kc{font:500 22px var(--display);color:var(--gold-hi);white-space:nowrap}
-.dish .kc small{font-size:13px;color:var(--mute);margin-left:4px}
-.menu-note{color:var(--mute);font-size:15px;margin-top:26px}
-
-/* chapters */
-.chap{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center;padding:90px 0;border-top:1px solid var(--line)}
-.chap:nth-child(even) .txt{order:2}
-.chap h3{font:700 clamp(34px,4.2vw,56px)/1 var(--display);letter-spacing:-.03em}
-.chap p{color:#b9bcc0;margin-top:20px;max-width:460px;font-size:18px}
-.vig{background:var(--raise);border:1px solid var(--line);border-radius:30px;padding:30px;min-height:300px;display:flex;flex-direction:column;justify-content:center;gap:12px}
-.row{display:flex;justify-content:space-between;align-items:center;background:#15161a;border-radius:16px;padding:14px 18px;font-size:15px}
-.row span{color:var(--mute)}
-.row .ok{color:var(--gold-hi);font-weight:600}
-.total{display:flex;justify-content:space-between;font:700 22px var(--display);padding:8px 4px 0;letter-spacing:-.02em}
-.pb{margin-top:6px;border:1px solid rgba(214,180,106,.45);color:var(--gold-hi);border-radius:16px;padding:14px 18px;font-weight:600}
-.streak{display:flex;align-items:baseline;gap:16px}
-.streak b{font:700 120px/.9 var(--display);letter-spacing:-.05em}
-.streak span{color:var(--mute)}
-.pair{display:flex;gap:10px;flex-wrap:wrap}
-.pair div{flex:1;min-width:120px;background:#15161a;border-radius:16px;padding:14px 16px;font-size:14px}
-.pair b{display:block;font:700 26px var(--display);letter-spacing:-.02em}
-.stories{display:flex;gap:14px;justify-content:center}
-.story{width:118px;aspect-ratio:9/16;border-radius:18px;background:#15161a;border:1px solid #24262a;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font-size:12px;color:var(--mute)}
-.story b{color:var(--paper);font:700 18px var(--display);letter-spacing:-.02em}
-.story.gold{border-color:rgba(214,180,106,.6);background:linear-gradient(160deg,#1a1710,#0d0c09)}
-.story.gold b{color:var(--gold-hi)}
-
-/* premium */
-.prem{border-top:1px solid var(--line)}
-.prem .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:start}
-.soon{display:inline-block;border:1px solid rgba(214,180,106,.5);color:var(--gold-hi);border-radius:999px;padding:6px 14px;font-size:14px;margin-top:28px}
-.plist{border-top:1px solid var(--line)}
-.plist div{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
-.plist b{font:500 20px var(--display);letter-spacing:-.01em}
-.plist span{color:#b9bcc0;font-size:16px}
-
-/* social + final */
-.social{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
-.soc{border:1px solid var(--line);border-radius:999px;padding:12px 20px;font-weight:500}
-.soc:hover{border-color:var(--paper)}
-.final{text-align:center;border-top:1px solid var(--line);padding:150px 0}
-.final .h2{font-size:clamp(56px,9vw,132px)}
-.final .h2 span{display:block}
-.final .ctas{justify-content:center}
-footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--mute);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
-footer nav{all:unset;display:flex;gap:22px;flex-wrap:wrap}
-footer a:hover{color:var(--paper)}
-
-.lang{background:none;border:0;color:#c9ccd0;cursor:pointer;font:400 15px var(--ar)}
-.lang:hover{color:var(--paper)}
-.ig{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:34px;max-width:720px}
-.ig a{aspect-ratio:1;background:#15161a center/cover;border-radius:14px}
-[dir=rtl] body{font-family:var(--ar)}
-[dir=rtl] .d,[dir=rtl] .chap h3,[dir=rtl] .plist b,[dir=rtl] .dish .nm,[dir=rtl] .facts b,[dir=rtl] .store b{font-family:var(--ar);letter-spacing:0}
-[dir=rtl] .d{line-height:1.15}
-[dir=rtl] .phone{transform:rotate(3deg);direction:ltr}
-@media (max-width:900px){
- .hero .wrap,.chap,.prem .wrap,.menu{grid-template-columns:minmax(0,1fr)}
- .hero h1{font-size:clamp(52px,15vw,96px)}
- .wrap{padding:0 22px}
- .facts b{font-size:21px}
- .chap:nth-child(even) .txt{order:0}
- .chap{gap:40px;padding:70px 0}
- .phone{width:280px;margin-top:30px}
- .links a:not(.nav-cta){display:none}
- section{padding:90px 0}
- .facts{gap:28px}
- .plist div{grid-template-columns:1fr;gap:6px}
- .dish .ar{display:none}
-}
-@media (prefers-reduced-motion:reduce){.ring .arc{animation:none;stroke-dashoffset:110}.store{transition:none}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@500;700&family=Readex+Pro:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="preload" as="image" href="img/1-today-720.webp" type="image/webp">
 </head>
 <body>
 
-<nav id="nav" aria-label="Main">
- <div class="wrap">
-  <a class="brand" href="/"><span class="mark"><svg width="22" height="12" viewBox="0 0 44 24" fill="#F5F5F2"><rect x="0" y="6" width="5" height="12" rx="2.5"/><rect x="8" y="1" width="8" height="22" rx="4"/><rect x="28" y="1" width="8" height="22" rx="4"/><rect x="39" y="6" width="5" height="12" rx="2.5"/><path d="M16 10c4 4 8 4 12 0v5c-4 4-8 4-12 0z"/></svg></span>Habibi Gains</a>
-  <div class="links">
-   <a href="#food" data-en="Food" data-ar="الأكل">Food</a><a href="#friends" data-en="Friends" data-ar="الربع">Friends</a><a href="#premium" data-en="Premium" data-ar="بريميوم">Premium</a>
-   <button id="lang" class="lang" type="button">العربية</button>
-   <a class="nav-cta" href="/download" data-en="Download" data-ar="حمّل التطبيق">Download</a>
-  </div>
- </div>
-</nav>
+<style>
+/* shared phone */
+.phone{position:relative;width:var(--pw,320px);padding:10px;border-radius:calc(var(--pw,320px)*.17);background:linear-gradient(150deg,#3a3a44,#0d0d10 40%,#1c1c22);box-shadow:inset 0 0 0 1.5px #4a4a55,inset 0 0 0 4px #0a0a0c,0 60px 120px -40px rgba(12,0,70,.75),0 24px 40px -20px rgba(0,0,0,.6)}
+.phone:before,.phone:after{content:"";position:absolute;width:3px;border-radius:3px;background:#2a2a31}
+.phone:before{inset-inline-start:-3px;top:22%;height:9%}
+.phone:after{inset-inline-end:-3px;top:28%;height:14%}
+.scr{position:relative;aspect-ratio:1004/2188;border-radius:calc(var(--pw,320px)*.14);overflow:hidden;background:#0b0c10;isolation:isolate}
+.scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.island{position:absolute;z-index:5;top:2.2%;left:50%;translate:-50% 0;width:31%;height:3.4%;border-radius:40px;background:#000}
+.glare{position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.14),transparent 32%,transparent 70%,rgba(255,255,255,.05))}
+</style>
 
-<header class="hero">
+<header class="nav on-violet" id="nav">
+ <div class="wrap"><div class="bar">
+  <a class="logo" href="#top" aria-label="Habibi Gains home"><span class="mark"><svg width="22" height="12" viewBox="0 0 44 24" fill="#fff" aria-hidden="true"><rect x="0" y="6" width="5" height="12" rx="2.5"/><rect x="8" y="1" width="8" height="22" rx="4"/><rect x="28" y="1" width="8" height="22" rx="4"/><rect x="39" y="6" width="5" height="12" rx="2.5"/><path d="M16 10c4 4 8 4 12 0v5c-4 4-8 4-12 0z"/></svg></span><span>Habibi Gains</span></a>
+  <nav class="links" aria-label="Main">
+   <a class="hide" href="#features" data-en="Features" data-ar="المميزات">Features</a>
+   <a class="hide" href="#friends" data-en="Friends" data-ar="الربع">Friends</a>
+   <a class="hide" href="#premium" data-en="Premium" data-ar="بريميوم">Premium</a>
+   <button class="pill" id="lang" type="button" aria-label="Switch language">العربية</button>
+   <a class="get" href="download" data-en="Download" data-ar="حمّل التطبيق">Download</a>
+  </nav>
+ </div></div>
+</header>
+
+<style>
+.hero{position:relative;background:var(--violet);color:#fff;overflow:clip;padding:118px 0 0;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 60% at 78% 38%,#8A6BFF 0,transparent 60%),radial-gradient(50% 50% at 10% 100%,var(--violet-deep) 0,transparent 70%),radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.3px) 0 0/26px 26px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:24px;align-items:center}
+.hero h1{font:800 clamp(50px,7.2vw,112px)/.9 var(--display);letter-spacing:-.045em}
+[dir=rtl] .hero h1{letter-spacing:0;line-height:1.25;font-weight:700;font-size:clamp(38px,4.9vw,76px)}[dir=rtl] .hero h1 span{white-space:nowrap}
+.hero h1 span{display:block}
+.hero h1 .l2{color:transparent;-webkit-text-stroke:2px #fff;paint-order:stroke}
+@supports not (-webkit-text-stroke:2px #fff){.hero h1 .l2{color:#fff}}
+.hero .arl{font:400 clamp(22px,2.4vw,32px)/1.4 "Readex Pro",sans-serif;opacity:.85;margin-top:22px;direction:rtl;text-align:start}
+.lede{max-width:48ch;font-size:clamp(17px,1.4vw,20px);opacity:.88;margin-top:20px}
+.tick{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.tk{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border-radius:18px;padding:10px 16px 10px 10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+[dir=rtl] .tk{padding:10px 10px 10px 16px}
+.tk i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
+.tk .ic1{background:var(--fat)}.tk .ic2{background:#fff}
+.tk b{font:800 24px/1 var(--display);letter-spacing:-.02em;display:flex}
+.tk small{display:block;font-size:12.5px;opacity:.75;font-weight:600;margin-top:3px}
+.odo,.tc,.ch .n,.sty .s,.rl span:last-child{direction:ltr;unicode-bidi:isolate}
+.odo{font-variant-numeric:tabular-nums;display:inline-flex;height:1em;overflow:hidden;line-height:1}
+.odo .c{display:flex;flex-direction:column;transition:transform .9s var(--ease)}
+.odo .c span{height:1em}
+.ctas{display:flex;flex-wrap:wrap;gap:16px;margin-top:28px;align-items:center}
+.stage{position:relative;height:min(720px,86svh);display:grid;place-items:center;perspective:1400px}
+.stage .phone{--pw:clamp(250px,24vw,330px);transform:rotateY(var(--ry,-16deg)) rotateX(var(--rx,8deg)) rotateZ(var(--rz,2deg));transform-style:preserve-3d;transition:transform .6s var(--ease);will-change:transform}
+.halo{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,#fff3,transparent 30%,#fff2 60%,transparent);filter:blur(2px);animation:spin 24s linear infinite;mask:radial-gradient(circle,transparent 58%,#000 59%,#000 60%,transparent 61%)}
+@keyframes spin{to{transform:rotate(1turn)}}
+.chip{position:absolute;z-index:6;display:flex;align-items:center;gap:10px;background:#fff;color:#111114;border-radius:18px;padding:9px 14px 9px 9px;font-weight:700;font-size:15px;box-shadow:0 5px 0 #C9C3F2,0 24px 40px -16px rgba(20,0,90,.5);white-space:nowrap;opacity:0;pointer-events:none}
+.chip i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-style:normal;font:800 13px var(--display);color:#111}
+.chip small{display:block;font-size:12px;color:#6B6B76;font-weight:600}
+.chip .pr{background:var(--good);color:#fff;font:800 11px var(--mono);padding:3px 7px;border-radius:7px;margin-inline-start:4px}
+.s1{top:14%;inset-inline-start:-2%}.s2{top:44%;inset-inline-end:-6%}.s3{bottom:16%;inset-inline-start:2%}
+.facts{margin-top:56px;border-top:1px solid rgba(255,255,255,.2);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.facts div{padding:24px 0 30px;padding-inline-end:16px}
+.facts b{display:block;font:800 24px/1.1 var(--display);letter-spacing:-.02em}
+.facts span{opacity:.72;font-size:15px}
+@media (max-width:900px){
+ .hero{padding-top:110px}
+ .hero .wrap{grid-template-columns:minmax(0,1fr)}
+ .stage{height:auto;padding:30px 0 10px}
+ .stage .phone{--pw:min(270px,66vw)}
+ .s1{inset-inline-start:0}.s2{inset-inline-end:0}.s3{inset-inline-start:4%}
+ .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+<header class="hero" id="top" data-violet>
  <div class="wrap">
   <div>
-   <h1 class="d"><span data-en="Count the" data-ar="احسب">Count the</span><span data-en="machboos." data-ar="المچبوس.">machboos.</span><span class="g" data-en="Keep the gains." data-ar="وخلّك على الجيم.">Keep the gains.</span></h1>
-   <p class="ar-line" lang="ar" data-lang="en">احسب المچبوس. وخلّك على الجيم.</p>
-   <p class="lede" data-en="The calorie and gym tracker made for how the Gulf eats, with friends who keep you going. Free on iPhone, in Arabic and English." data-ar="تطبيق السعرات والجيم المصمم على طريقة أكل الخليج، مع ربع يشجعونك. مجاني على الآيفون، بالعربي والإنجليزي.">The calorie and gym tracker made for how the Gulf eats, with friends who keep you going. Free on iPhone, in Arabic and English.</p>
+   <h1><span class="l1" data-en="Every bite counts." data-ar="كل لقمة تنحسب.">Every bite counts.</span><span class="l2" data-en="Every set counts." data-ar="وكل جولة تنحسب.">Every set counts.</span></h1>
+   <p class="arl" lang="ar" data-lang="en">كل لقمة تنحسب. وكل جولة تنحسب.</p>
+   <p class="lede" data-en="The calorie and gym tracker made for how the Gulf eats and trains, with friends who keep you going. Free on iPhone, in Arabic and English." data-ar="تطبيق السعرات والجيم المصمم على طريقة أكل وتمرين الخليج، مع ربع يشجعونك. مجاني على الآيفون، بالعربي والإنجليزي.">The calorie and gym tracker made for how the Gulf eats and trains, with friends who keep you going. Free on iPhone, in Arabic and English.</p>
+   <div class="tick" aria-live="off">
+    <div class="tk"><i class="ic1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 1-3.5 4-3.5 8h3.5"/></svg></i><div><b id="kc"><span class="odo" data-v="2450"></span></b><small data-en="kcal left today" data-ar="سعرة باقية اليوم">kcal left today</small></div></div>
+    <div class="tk"><i class="ic2"><svg width="22" height="14" viewBox="0 0 44 24" fill="var(--violet)"><rect x="0" y="6" width="5" height="12" rx="2.5"/><rect x="8" y="1" width="8" height="22" rx="4"/><rect x="28" y="1" width="8" height="22" rx="4"/><rect x="39" y="6" width="5" height="12" rx="2.5"/><rect x="16" y="10" width="12" height="4"/></svg></i><div><b id="st"><span class="odo" data-v="0"></span></b><small data-en="sets done today" data-ar="جولة خلصتها اليوم">sets done today</small></div></div>
+   </div>
    <div class="ctas">
-    <a class="store" href="/download" aria-label="Download Habibi Gains on the App Store">
-     <svg width="26" height="26" viewBox="0 0 24 24" fill="#000" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.27-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.88-1.28 1.24-2.52 1.26-2.58-.03-.01-2.4-.92-2.42-3.68zM14.08 5.83c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.27z"/></svg>
+    <a class="btn white store" href="download" aria-label="Download Habibi Gains on the App Store">
+     <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.27-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.88-1.28 1.24-2.52 1.26-2.58-.03-.01-2.4-.92-2.42-3.68zM14.08 5.83c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.27z"/></svg>
      <span><small data-en="Download on the" data-ar="حمّله من">Download on the</small><b>App Store</b></span>
     </a>
-    <span class="store ghost" aria-label="Google Play, coming soon">
+    <span class="btn store ghost" aria-label="Google Play, coming soon">
      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3c-.3.3-.4.7-.4 1.2v17c0 .5.1.9.4 1.2l9.5-9.7L3.6 2.3zm10.6 8.6 2.7-2.8L5.4 1.6c-.3-.2-.7-.2-1-.1l9.8 9.4zm0 2.2-9.8 9.4c.3.1.7.1 1-.1l11.5-6.5-2.7-2.8zm3.9-3.6-2.9 2.5 2.9 2.5 3.3-1.9c.9-.5.9-1.6 0-2.1l-3.3-1z"/></svg>
      <span><small data-en="Coming soon on" data-ar="قريباً على">Coming soon on</small><b>Google Play</b></span>
     </span>
    </div>
-   <div class="facts">
-    <div><b data-en="Free" data-ar="مجاني">Free</b><span data-en="the whole app" data-ar="التطبيق كامل">the whole app</span></div>
-    <div><b>عربي + EN</b><span data-en="both built in" data-ar="الاثنين موجودين">both built in</span></div>
-    <div><b data-en="Gulf food" data-ar="أكل الخليج">Gulf food</b><span data-en="already in" data-ar="موجود من البداية">already in</span></div>
-   </div>
   </div>
-
-  <div class="phone" aria-hidden="true">
-   <div class="scr">
-    <div class="top"><span class="hi">Hi Ahmad</span><span class="flame">🔥 21</span></div>
-    <div class="ringbox">
-     <div class="ring"><svg width="118" height="118" viewBox="0 0 118 118"><circle cx="59" cy="59" r="52" fill="none" stroke="#1d1f22" stroke-width="10"/><circle class="arc" cx="59" cy="59" r="52" fill="none" stroke="#D6B46A" stroke-width="10" stroke-linecap="round"/></svg><div class="n"><b>640</b><i>kcal left</i></div></div>
-     <div class="macros">
-      <div>Protein <em>128g</em></div><div class="bar"><i style="width:72%"></i></div>
-      <div>Carbs <em>190g</em></div><div class="bar"><i style="width:58%"></i></div>
-      <div>Fat <em>54g</em></div><div class="bar"><i style="width:44%"></i></div>
-     </div>
-    </div>
-    <div class="meal"><b>Breakfast</b><span>Balaleet · 420</span></div>
-    <div class="meal"><b>Lunch</b><span>Chicken machboos · 780</span></div>
-    <div class="meal"><b>Snack</b><span>Karak · 140</span></div>
-    <div class="steps">♥ Steps from Apple Health<br><b>8,412</b> / 10,000</div>
-   </div>
+  <div class="stage" id="stage" aria-hidden="true">
+   <div class="halo"></div>
+   <div class="phone" id="heroPhone"><div class="scr"><div class="island"></div><img src="img/1-today-720.webp" srcset="img/1-today-420.webp 420w, img/1-today-720.webp 720w" sizes="330px" alt="" width="720" height="1569" fetchpriority="high"><div class="glare"></div></div></div>
+   <div class="chip s1"></div><div class="chip s2"></div><div class="chip s3"></div>
+  </div>
+ </div>
+ <div class="wrap">
+  <div class="facts">
+   <div><b data-en="Free" data-ar="مجاني">Free</b><span data-en="the whole app" data-ar="التطبيق كامل">the whole app</span></div>
+   <div><b>عربي + EN</b><span data-en="both built in" data-ar="الاثنين موجودين">both built in</span></div>
+   <div><b data-en="Gulf food" data-ar="أكل الخليج">Gulf food</b><span data-en="already in" data-ar="موجود من البداية">already in</span></div>
+   <div><b data-en="Steps race" data-ar="سباق الخطوات">Steps race</b><span data-en="friends, country, world" data-ar="ربعك، دولتك، العالم">friends, country, world</span></div>
   </div>
  </div>
 </header>
 
-<section id="food">
- <div class="wrap">
-  <p class="kicker" data-en="Built for the food you actually eat" data-ar="مصمم للأكل اللي تاكله فعلاً">Built for the food you actually eat</p>
-  <h2 class="h2 d" data-en="Most trackers don't know what harees is." data-ar="أغلب التطبيقات ما تعرف شو الهريس.">Most trackers don't know what harees is.</h2>
-  <p class="sub" data-en="Habibi Gains does. Gulf dishes are ready to log in seconds, next to millions of packaged foods and a barcode scanner." data-ar="Habibi Gains يعرفه. أكلات الخليج جاهزة تسجلها بثواني، مع ملايين المنتجات وماسح الباركود.">Habibi Gains does. Gulf dishes are ready to log in seconds, next to millions of packaged foods and a barcode scanner.</p>
-  <div class="menu">
-   <div>
-    <div class="dish"><span class="nm" data-en="Chicken machboos" data-ar="مچبوس دجاج">Chicken machboos</span><span class="ar" lang="ar" data-lang="en">مچبوس دجاج</span><span class="dots"></span><span class="kc">780<small data-en="kcal" data-ar="سعرة">kcal</small></span></div>
-    <div class="dish"><span class="nm" data-en="Shawarma" data-ar="شاورما">Shawarma</span><span class="ar" lang="ar" data-lang="en">شاورما</span><span class="dots"></span><span class="kc">460<small data-en="kcal" data-ar="سعرة">kcal</small></span></div>
-    <div class="dish"><span class="nm" data-en="Harees" data-ar="هريس">Harees</span><span class="ar" lang="ar" data-lang="en">هريس</span><span class="dots"></span><span class="kc">350<small data-en="kcal" data-ar="سعرة">kcal</small></span></div>
-    <div class="dish"><span class="nm" data-en="Mandi" data-ar="مندي">Mandi</span><span class="ar" lang="ar" data-lang="en">مندي</span><span class="dots"></span><span class="kc">520<small data-en="kcal" data-ar="سعرة">kcal</small></span></div>
+<style>
+.mq{padding:26px 0;overflow:hidden;background:var(--bg);border-bottom:1px solid var(--line);display:grid;gap:12px}
+.mq .row{display:flex;gap:12px;width:max-content;animation:mq 46s linear infinite}
+.mq .row.r{animation-direction:reverse;animation-duration:54s}
+.mq:hover .row{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.dsh{display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 3px 0 var(--line);font-weight:700;white-space:nowrap}
+.dsh i{width:10px;height:10px;border-radius:50%}
+.dsh em{font:500 13px var(--mono);color:var(--mute);font-style:normal}
+.dsh.ar{font-family:"Readex Pro",sans-serif;font-weight:500}
+</style>
+<section class="mq" aria-label="Gulf foods already in the app">
+ <div class="row" id="mq1"></div>
+ <div class="row r" id="mq2" dir="ltr"></div>
+</section>
+
+<style>
+.intro{padding:120px 0 40px}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
+@media (max-width:900px){.intro{padding:90px 0 10px}.intro .wrap{grid-template-columns:minmax(0,1fr)}}
+.reel{position:relative;height:calc(var(--n,6)*80svh + 100svh)}
+.stg{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center;max-width:var(--wrap);margin:0 auto;padding:80px max(5vw,20px) 30px;overflow:clip}
+.blob{position:absolute;left:50%;top:52%;width:min(640px,90vw);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:var(--bc,var(--violet));filter:blur(90px);opacity:.42;transition:background .8s var(--ease);z-index:-1}
+.chs{position:relative;min-height:300px}
+.ch{position:absolute;inset:0 0 auto;opacity:0;transform:translateY(24px);transition:opacity .45s var(--ease),transform .6s var(--ease);pointer-events:none}
+.ch.on{opacity:1;transform:none;pointer-events:auto}
+.ch .n{font:700 14px var(--mono);color:var(--mute);display:block;margin-bottom:14px}
+.ch h3{font:800 clamp(34px,4.2vw,60px)/.98 var(--display);letter-spacing:-.035em;text-wrap:balance}
+[dir=rtl] .ch h3{letter-spacing:0;line-height:1.25;font-weight:700}
+.ch p{color:var(--mute);font-size:18px;margin-top:16px;max-width:36ch}
+.stg .phone{--pw:clamp(240px,23vw,320px);transition:transform .5s var(--ease)}
+.stg .scr img{clip-path:inset(100% 0 0 0);transform:scale(1.06);transition:clip-path .55s cubic-bezier(.7,0,.2,1),transform .9s var(--ease)}
+.stg .scr img.on{clip-path:inset(0 0 0 0);transform:none;z-index:2}
+.stg .scr img.was{clip-path:inset(0 0 0 0);z-index:1}
+.rail{display:grid;gap:10px;justify-items:start}
+.tc{font:700 clamp(40px,5vw,72px)/1 var(--mono);letter-spacing:-.04em}
+.tc small{font-size:.35em;color:var(--mute);letter-spacing:0;margin-inline-start:6px}
+.ticks{display:flex;gap:6px;margin-top:6px}
+.ticks i{width:28px;height:8px;border-radius:8px;background:var(--line);transition:background .3s,width .4s var(--ease)}
+.ticks i.on{background:var(--violet);width:48px}
+.rail ul{list-style:none;margin-top:18px;display:grid;gap:4px}
+.rail li button{font-weight:600;color:var(--faint);padding:4px 0;transition:color .2s;text-align:start}
+.rail li.on button{color:var(--ink)}
+@media (max-width:900px){
+ .stg{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:16px;padding:74px 20px 20px;align-content:start;justify-items:center;text-align:center}
+ .stg .phone{--pw:min(190px,44vw);order:-1}
+ .rail{order:-2;justify-items:center}.rail ul,.rail .tc{display:none}
+ .chs{width:100%;min-height:200px}.ch p{margin-inline:auto}
+ .ch h3{font-size:clamp(28px,8vw,40px)}
+}
+</style>
+<section id="features">
+ <div class="intro"><div class="wrap">
+  <h2 class="h2"><span class="kick" data-en="One app, your whole day" data-ar="تطبيق واحد، يومك كله">One app, your whole day</span><br><span data-en="Food, gym and your friends. All in one place." data-ar="الأكل والجيم وربعك. كله بمكان واحد.">Food, gym and your friends. All in one place.</span></h2>
+  <p class="sub" data-en="Six screens from the real app. Keep scrolling and they play through like a reel." data-ar="ست شاشات من التطبيق نفسه. كمّل نزول وتمشي قدامك مثل الريل.">Six screens from the real app. Keep scrolling and they play through like a reel.</p>
+ </div></div>
+ <div class="reel" id="reel" style="--n:6">
+  <div class="stg">
+   <div class="blob" id="blob"></div>
+   <div class="rail">
+    <div class="tc"><span id="tcn">01</span><small>/ 06</small></div>
+    <div class="ticks" id="ticks"></div>
+    <ul id="toc"></ul>
    </div>
-   <div>
-    <div class="dish"><span class="nm" data-en="Karak" data-ar="كرك">Karak</span><span class="ar" lang="ar" data-lang="en">كرك</span><span class="dots"></span><span class="kc">140<small data-en="kcal" data-ar="سعرة">kcal</small></span></div>
-    <div class="dish"><span class="nm" data-en="Luqaimat" data-ar="لقيمات">Luqaimat</span><span class="ar" lang="ar" data-lang="en">لقيمات</span><span class="dots"></span><span class="kc">310<small data-en="kcal" data-ar="سعرة">kcal</small></span></div>
-    <div class="dish"><span class="nm" data-en="Balaleet" data-ar="بلاليط">Balaleet</span><span class="ar" lang="ar" data-lang="en">بلاليط</span><span class="dots"></span><span class="kc">290<small data-en="kcal" data-ar="سعرة">kcal</small></span></div>
-    <div class="dish"><span class="nm" data-en="Chebab" data-ar="چباب">Chebab</span><span class="ar" lang="ar" data-lang="en">چباب</span><span class="dots"></span><span class="kc">230<small data-en="kcal" data-ar="سعرة">kcal</small></span></div>
-   </div>
+   <div class="phone"><div class="scr" id="reelScr"><div class="island"></div><div class="glare"></div></div></div>
+   <div class="chs" id="chs"></div>
   </div>
-  <p class="menu-note" data-en="Typical home portions. Your recent and favourite foods always stay on top." data-ar="حصص بيتية عادية. أكلاتك الأخيرة والمفضلة دايماً فوق.">Typical home portions. Your recent and favourite foods always stay on top.</p>
  </div>
 </section>
 
-<section id="friends" style="padding-top:0">
+<style>
+.duo{padding:120px 0}
+.duo .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.duo.flip .vis{order:-1}
+@media (max-width:900px){.duo{padding:80px 0}.duo .wrap{grid-template-columns:minmax(0,1fr)}.duo.flip .vis{order:0}}
+.vis{display:grid;place-items:center;position:relative}
+.rcpt{width:min(380px,100%);background:var(--paper);color:var(--paper-ink);font:500 14px/1.5 var(--mono);padding:30px 26px 34px;position:relative;transform:rotate(-2deg);box-shadow:0 40px 80px -40px rgba(0,0,0,.55),0 2px 0 #e6dfcf;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;padding-bottom:42px}
+.rcpt h4{font:800 22px var(--display);text-align:center;letter-spacing:.02em}
+.rcpt .meta{text-align:center;color:#7a7465;font-size:12px;margin:4px 0 14px}
+.rcpt .who{display:flex;justify-content:center;gap:6px;margin-bottom:14px}
+.rcpt .who span{background:#ece5d3;border-radius:8px;padding:2px 8px;font-size:12px}
+.rcpt hr{border:0;border-top:2px dashed #cfc6b0;margin:12px 0}
+.rl{display:flex;gap:8px;opacity:0;transform:translateY(-8px);transition:opacity .3s,transform .4s var(--ease)}
+.rl.in{opacity:1;transform:none}
+.rl span:nth-child(2){flex:1;border-bottom:2px dotted #cfc6b0;margin-bottom:6px}
+.rl.t{font-weight:700;font-size:16px}
+.stamp{position:absolute;right:18px;bottom:46px;border:3px solid #1E9E55;color:#1E9E55;font:800 22px var(--display);padding:4px 12px;border-radius:12px;transform:rotate(-12deg) scale(2.4);opacity:0;letter-spacing:.04em;background:#fbf8f1cc}
+.stamp.in{animation:slam .5s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes slam{to{transform:rotate(-12deg) scale(1);opacity:1}}
+.bank{margin-top:22px;display:flex;align-items:center;gap:14px;background:var(--card);border-radius:20px;padding:14px 18px;box-shadow:0 0 0 1px var(--line);max-width:420px}
+.bank b{font:800 22px var(--display)}
+.bank .bar{flex:1;height:10px;border-radius:10px;background:var(--card2);overflow:hidden}
+.bank .bar i{display:block;height:100%;width:0;background:var(--good);border-radius:10px;transition:width 1.4s var(--ease)}
+.txt h2{font:800 clamp(36px,5vw,66px)/.98 var(--display);letter-spacing:-.035em;text-wrap:balance}
+[dir=rtl] .txt h2{letter-spacing:0;line-height:1.25;font-weight:700}
+.txt p{color:var(--mute);font-size:clamp(17px,1.4vw,19px);margin-top:18px;max-width:46ch}
+</style>
+<section class="duo" id="friends">
  <div class="wrap">
-  <div class="chap">
-   <div class="txt"><p class="kicker" data-en="Cheat meals with the boys" data-ar="وجبات مفتوحة مع الربع">Cheat meals with the boys</p><h3 data-en="One big night won't ruin the week." data-ar="ليلة وحدة ما تخرب أسبوعك.">One big night won't ruin the week.</h3><p data-en="Plan the night and invite friends with a link. Everyone keeps their own list, and the weekly calorie bank absorbs the big night." data-ar="خطط الليلة وادعُ ربعك برابط. كل واحد له قائمته، وبنك السعرات الأسبوعي يمتص الليلة الكبيرة.">Plan the night and invite friends with a link. Everyone keeps their own list, and the weekly calorie bank absorbs the big night.</p></div>
-   <div class="vig" aria-hidden="true">
-    <div class="row"><b data-en="Machboos" data-ar="مچبوس" style="font-weight:400">Machboos</b> <span>780</span></div>
-    <div class="row"><b data-en="Shawarma, 2" data-ar="شاورما ×٢" style="font-weight:400">Shawarma, 2</b> <span>920</span></div>
-    <div class="row"><b data-en="Luqaimat" data-ar="لقيمات" style="font-weight:400">Luqaimat</b> <span>310</span></div>
-    <div class="total"><span data-en="Thursday night" data-ar="ليلة الخميس">Thursday night</span><span>2,010</span></div>
-   </div>
+  <div class="txt">
+   <span class="kick" data-en="Cheat meals with the boys" data-ar="وجبات مفتوحة مع الربع">Cheat meals with the boys</span>
+   <h2 data-en="One big night won't ruin the week." data-ar="ليلة وحدة ما تخرب أسبوعك.">One big night won't ruin the week.</h2>
+   <p data-en="Plan the night and invite friends with a link. Everyone keeps their own list, and the weekly calorie bank absorbs the big night." data-ar="خطط الليلة وادعُ ربعك برابط. كل واحد له قائمته، وبنك السعرات الأسبوعي يمتص الليلة الكبيرة.">Plan the night and invite friends with a link. Everyone keeps their own list, and the weekly calorie bank absorbs the big night.</p>
+   <div class="bank" id="bank"><b>+2,100</b><div class="bar"><i></i></div><span data-en="saved this week" data-ar="مدّخر هالأسبوع">saved this week</span></div>
   </div>
-  <div class="chap">
-   <div class="txt"><p class="kicker" data-en="Train together" data-ar="تمرّن مع ربعك">Train together</p><h3 data-en="Every set, every PR." data-ar="كل جولة، وكل رقم قياسي.">Every set, every PR.</h3><p data-en="Plan a workout by muscle group, invite your gym partner and track each set with rest timers. Your deadlift, bench and squat sit on your profile." data-ar="خطط تمرينك حسب العضلة، ادعُ شريكك في الجيم وسجّل كل جولة مع مؤقت الراحة. الديدلفت والبنش والسكوات على ملفك.">Plan a workout by muscle group, invite your gym partner and track each set with rest timers. Your deadlift, bench and squat sit on your profile.</p></div>
-   <div class="vig" aria-hidden="true">
-    <div class="row"><b data-en="Set 1" data-ar="الجولة ١" style="font-weight:400">Set 1</b> <span>10 × 80 kg</span><b class="ok">✓</b></div>
-    <div class="row"><b data-en="Set 2" data-ar="الجولة ٢" style="font-weight:400">Set 2</b> <span>8 × 90 kg</span><b class="ok">✓</b></div>
-    <div class="row"><b data-en="Set 3" data-ar="الجولة ٣" style="font-weight:400">Set 3</b> <span>6 × 100 kg</span><b class="ok">✓</b></div>
-    <div class="pb" data-en="New personal best: bench press 100 kg" data-ar="رقم قياسي جديد: بنش برس ١٠٠ كجم">New personal best: bench press 100 kg</div>
-   </div>
-  </div>
-  <div class="chap">
-   <div class="txt"><p class="kicker" data-en="Streaks" data-ar="السلسلة">Streaks</p><h3 data-en="Your streak, and one with each friend." data-ar="سلسلتك، وسلسلة مع كل صاحب.">Your streak, and one with each friend.</h3><p data-en="Log every day to keep yours alive. Build a shared streak with each friend and nudge them when they go quiet." data-ar="سجّل كل يوم عشان تحافظ عليها. ابنِ سلسلة مشتركة مع كل صاحب ونكزه إذا سكت.">Log every day to keep yours alive. Build a shared streak with each friend and nudge them when they go quiet.</p></div>
-   <div class="vig" aria-hidden="true">
-    <div class="streak"><b>21</b><span data-en="days in a row" data-ar="يوم ورا يوم">days in a row</span></div>
-    <div class="pair"><div><b>12</b>with @noubani</div><div><b>7</b>with @saif</div></div>
-   </div>
-  </div>
-  <div class="chap">
-   <div class="txt"><p class="kicker" data-en="Stories" data-ar="الستوريات">Stories</p><h3 data-en="Post the gains." data-ar="انشر إنجازك.">Post the gains.</h3><p data-en="Turn your day, your workout or your cheat meal into an animated story or sticker for Instagram and TikTok." data-ar="حوّل يومك أو تمرينك أو وجبتك المفتوحة لستوري متحركة أو ستيكر لإنستغرام وتيك توك.">Turn your day, your workout or your cheat meal into an animated story or sticker for Instagram and TikTok.</p></div>
-   <div class="vig" aria-hidden="true">
-    <div class="stories"><div class="story"><span data-en="My day" data-ar="يومي">My day</span><b>1,860 kcal</b></div><div class="story gold"><span data-en="Leg day" data-ar="يوم الرجل">Leg day</span><b>12,400 kg</b></div><div class="story"><span data-en="Cheat meal" data-ar="وجبة مفتوحة">Cheat meal</span><b data-en="Thursday" data-ar="الخميس">Thursday</b></div></div>
+  <div class="vis" aria-hidden="true">
+   <div class="rcpt" id="rcpt">
+    <h4>HABIBI GAINS</h4>
+    <div class="meta" data-en="CHEAT MEAL · THURSDAY 21:30" data-ar="وجبة مفتوحة · الخميس ٩:٣٠">CHEAT MEAL · THURSDAY 21:30</div>
+    <div class="who"><span>@you</span><span>@noubani</span><span>@saif</span></div>
+    <div class="rl"><span data-en="Karak × 2" data-ar="كرك × ٢">Karak × 2</span><span></span><span>280</span></div>
+    <div class="rl"><span data-en="Shawarma × 2" data-ar="شاورما × ٢">Shawarma × 2</span><span></span><span>920</span></div>
+    <div class="rl"><span data-en="Mandi, shared" data-ar="مندي، مشترك">Mandi, shared</span><span></span><span>520</span></div>
+    <div class="rl"><span data-en="Luqaimat" data-ar="لقيمات">Luqaimat</span><span></span><span>310</span></div>
+    <hr>
+    <div class="rl t"><span data-en="YOUR TOTAL" data-ar="مجموعك">YOUR TOTAL</span><span></span><span>2,030</span></div>
+    <div class="rl"><span data-en="Week bank" data-ar="بنك الأسبوع">Week bank</span><span></span><span>2,100</span></div>
+    <div class="stamp" id="stamp" data-en="ON BUDGET" data-ar="ضمن الميزانية">ON BUDGET</div>
    </div>
   </div>
  </div>
 </section>
 
-<section id="premium" class="prem">
+<style>
+.rec{width:min(400px,100%);background:#111116;color:#fff;border-radius:34px;padding:24px;box-shadow:0 0 0 1px #24242c,0 40px 80px -40px rgba(0,0,0,.6)}
+.rec header{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.rec h4{font:800 22px var(--display);letter-spacing:-.02em}
+.rec header small{display:block;color:#9A9AA6;font:500 12px var(--mono);margin-top:2px}
+.ring{position:relative;width:64px;height:64px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 13px var(--mono)}
+.ring .arc{stroke-dasharray:176;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear}
+.sets{display:grid;gap:10px;margin-top:22px}
+.set{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:#1B1B22;border-radius:18px;padding:14px 16px;font-weight:700}
+.set em{font:700 12px var(--mono);color:#9A9AA6;font-style:normal}
+.set .w{font:800 20px var(--display)}
+.set i{width:30px;height:30px;border-radius:10px;background:#26262f;display:grid;place-items:center;transition:background .25s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.set.done i{background:var(--good);transform:scale(1.08)}
+.set i svg{opacity:0;transition:opacity .2s}.set.done i svg{opacity:1}
+.prb{margin-top:16px;display:flex;align-items:center;gap:12px;background:var(--violet);border-radius:18px;padding:14px 16px;box-shadow:0 5px 0 var(--violet-edge);font-weight:700;opacity:0;transform:translateY(16px) scale(.96);transition:all .5s cubic-bezier(.3,1.5,.5,1)}
+.prb.in{opacity:1;transform:none}
+.prb b{font:800 11px var(--mono);background:#fff;color:var(--violet);padding:4px 8px;border-radius:8px}
+.prs{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.prs div{background:var(--card);border-radius:18px;padding:12px 16px;box-shadow:0 0 0 1px var(--line)}
+.prs b{display:block;font:800 24px var(--display)}
+.prs span{font-size:13px;color:var(--mute);font-weight:600}
+</style>
+<section class="duo flip" id="train">
+ <div class="wrap">
+  <div class="txt">
+   <span class="kick" data-en="Train together" data-ar="تمرّن مع ربعك">Train together</span>
+   <h2 data-en="Every set, every PR." data-ar="كل جولة، وكل رقم قياسي.">Every set, every PR.</h2>
+   <p data-en="Plan a workout by muscle group, invite your gym partner and track each set with rest timers. Your deadlift, bench and squat sit on your profile." data-ar="خطط تمرينك حسب العضلة، ادعُ شريكك في الجيم وسجّل كل جولة مع مؤقت الراحة. الديدلفت والبنش والسكوات على ملفك.">Plan a workout by muscle group, invite your gym partner and track each set with rest timers. Your deadlift, bench and squat sit on your profile.</p>
+   <div class="prs"><div><b>160</b><span data-en="Deadlift kg" data-ar="ديدلفت كجم">Deadlift kg</span></div><div><b>100</b><span data-en="Bench kg" data-ar="بنش كجم">Bench kg</span></div><div><b>140</b><span data-en="Squat kg" data-ar="سكوات كجم">Squat kg</span></div></div>
+  </div>
+  <div class="vis" aria-hidden="true">
+   <div class="rec" id="rec">
+    <header><div><h4 data-en="Bench press" data-ar="بنش برس">Bench press</h4><small data-en="CHEST · WITH @SAIF" data-ar="صدر · مع @saif">CHEST · WITH @SAIF</small></div>
+     <div class="ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="#26262f" stroke-width="6"/><circle class="arc" id="arc" cx="32" cy="32" r="28" fill="none" stroke="#5B2EFF" stroke-width="6" stroke-linecap="round"/></svg><b id="rest">1:30</b></div></header>
+    <div class="sets">
+     <div class="set"><em data-en="SET 1" data-ar="جولة ١">SET 1</em><span class="w">10 × 80 kg</span><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i></div>
+     <div class="set"><em data-en="SET 2" data-ar="جولة ٢">SET 2</em><span class="w">8 × 90 kg</span><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i></div>
+     <div class="set"><em data-en="SET 3" data-ar="جولة ٣">SET 3</em><span class="w">6 × 100 kg</span><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i></div>
+    </div>
+    <div class="prb" id="prb"><b>NEW PR</b><span data-en="Bench press 100 kg" data-ar="بنش برس ١٠٠ كجم">Bench press 100 kg</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.streak{padding:120px 0;background:var(--ink);color:var(--bg);overflow:clip;position:relative}
+.streak .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.big{display:flex;align-items:flex-end;gap:10px;font:800 clamp(140px,24vw,340px)/.8 var(--display);letter-spacing:-.06em;background:linear-gradient(180deg,#FFC21A,#FF8A00 45%,#FF3B1F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.big svg{width:.36em;height:auto;margin-bottom:.06em;flex:none;animation:flick 1.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes flick{50%{transform:scale(1.06,.94) rotate(-3deg)}}
+.streak .lbl{font:700 22px var(--display);margin-top:10px;opacity:.8}
+.streak .txt p{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.pairs{display:grid;gap:12px;margin-top:28px}
+.pair{display:flex;align-items:center;gap:14px;background:color-mix(in srgb,var(--bg) 8%,var(--ink));border-radius:20px;padding:12px 16px;opacity:0;transform:translateX(-20px);transition:all .6s var(--ease)}
+.pair.in{opacity:1;transform:none}
+.pair .av{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font:800 17px var(--display);color:#fff}
+.pair b{font:800 22px var(--display);margin-inline-start:auto;color:var(--streak)}
+.pair .nd{font-size:13px;font-weight:700;background:var(--violet);color:#fff;padding:7px 12px;border-radius:11px;box-shadow:0 3px 0 var(--violet-edge)}
+@media (max-width:900px){.streak{padding:80px 0}.streak .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="streak" id="streaks">
  <div class="wrap">
   <div>
-   <p class="kicker" data-en="Habibi Gains Premium" data-ar="Habibi Gains بريميوم">Habibi Gains Premium</p>
-   <h2 class="h2 d" data-en="A coach that plans around your day." data-ar="مدرب يخطط على يومك.">A coach that plans around your day.</h2>
-   <p class="sub" data-en="The whole app is free. Premium adds a coach for your food, your gym and your goal." data-ar="التطبيق كامل مجاني. بريميوم يضيف مدرب لأكلك وجيمك وهدفك.">The whole app is free. Premium adds a coach for your food, your gym and your goal.</p>
-   <span class="soon" data-en="Coming soon" data-ar="قريباً">Coming soon</span>
+   <div class="big" aria-label="21 day streak"><span id="sn">0</span><svg viewBox="0 0 24 30" aria-hidden="true"><defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC21A"/><stop offset="1" stop-color="#FF3B1F"/></linearGradient></defs><path fill="url(#fg)" d="M12 0c1 6 9 9 9 18a9 9 0 0 1-18 0c0-4 2-7 4-9 0 3 1 5 3 6-1-6 1-11 2-15z"/></svg></div>
+   <div class="lbl" data-en="days in a row" data-ar="يوم ورا يوم">days in a row</div>
   </div>
-  <div class="plist">
-   <div><b data-en="My food plan" data-ar="خطة أكلي">My food plan</b><span data-en="Meal ideas that fit the calories you have left today, from foods you already eat." data-ar="أفكار وجبات تناسب السعرات الباقية لك اليوم، من أكل تاكله أصلاً.">Meal ideas that fit the calories you have left today, from foods you already eat.</span></div>
-   <div><b data-en="Training programs" data-ar="برامج التمرين">Training programs</b><span data-en="Pick your gym days and the machines your gym has, and get a program that fits." data-ar="اختر أيام الجيم والأجهزة اللي في ناديك، وخذ برنامج يناسبك.">Pick your gym days and the machines your gym has, and get a program that fits.</span></div>
-   <div><b data-en="Goal date" data-ar="تاريخ الهدف">Goal date</b><span data-en="See the day you'll reach your goal weight at your current pace." data-ar="شوف اليوم اللي بتوصل فيه لوزنك المستهدف بنفس وتيرتك.">See the day you'll reach your goal weight at your current pace.</span></div>
-   <div><b data-en="Insights" data-ar="التحليلات">Insights</b><span data-en="Trends, macros, your best and worst days, and a weekly report." data-ar="الاتجاهات والماكروز وأفضل وأسوأ أيامك، وتقرير أسبوعي.">Trends, macros, your best and worst days, and a weekly report.</span></div>
-   <div><b data-en="Streak restores" data-ar="استرجاع السلسلة">Streak restores</b><span data-en="Two free restores every month when life gets in the way." data-ar="استرجاعين مجاناً كل شهر لما تنشغل.">Two free restores every month when life gets in the way.</span></div>
-   <div><b data-en="Gold gym card" data-ar="بطاقة الجيم الذهبية">Gold gym card</b><span data-en="A gold card and Premium badge on your profile and stories." data-ar="بطاقة ذهبية وشارة بريميوم على ملفك وستورياتك.">A gold card and Premium badge on your profile and stories.</span></div>
+  <div class="txt">
+   <span class="kick" style="color:var(--streak)" data-en="Streaks" data-ar="السلسلة">Streaks</span>
+   <h2 data-en="Your streak, and one with each friend." data-ar="سلسلتك، وسلسلة مع كل صاحب.">Your streak, and one with each friend.</h2>
+   <p data-en="Log every day to keep yours alive. Build a shared streak with each friend and nudge them when they go quiet." data-ar="سجّل كل يوم عشان تحافظ عليها. ابنِ سلسلة مشتركة مع كل صاحب ونكزه إذا سكت.">Log every day to keep yours alive. Build a shared streak with each friend and nudge them when they go quiet.</p>
+   <div class="pairs">
+    <div class="pair"><span class="av" style="background:var(--violet)">N</span><span>@noubani</span><b>12</b></div>
+    <div class="pair"><span class="av" style="background:var(--carbs)">S</span><span>@saif</span><b>7</b></div>
+    <div class="pair"><span class="av" style="background:var(--protein)">K</span><span>@khalid</span><span class="nd" data-en="Nudge" data-ar="نكزة">Nudge</span></div>
+   </div>
   </div>
  </div>
 </section>
 
-<section style="border-top:1px solid var(--line)">
+<style>
+.stories{padding:120px 0 100px;overflow:clip}
+.stories .top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.nb{display:flex;gap:10px}
+.nb button{width:52px;height:52px;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 4px 0 var(--line);display:grid;place-items:center;transition:transform .12s,box-shadow .12s}
+.nb button:active{transform:translateY(3px);box-shadow:0 0 0 1px var(--line),0 1px 0 var(--line)}
+[dir=rtl] .nb svg{transform:scaleX(-1)}
+.deck{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px max(5vw,20px) 50px;margin-top:10px;scrollbar-width:none;scroll-padding-inline:max(5vw,20px)}
+.deck::-webkit-scrollbar{display:none}
+.sty{flex:none;width:min(270px,70vw);aspect-ratio:9/16;border-radius:30px;scroll-snap-align:start;padding:22px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .5s var(--ease);box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.sty:nth-child(odd){transform:rotate(-2.5deg)}.sty:nth-child(even){transform:rotate(2deg) translateY(14px)}
+.sty:hover{transform:rotate(0) translateY(-8px) scale(1.02)}
+.sty .br{display:flex;align-items:center;gap:8px;font:800 11px var(--mono);letter-spacing:.06em;opacity:.85}
+.sty .br i{width:20px;height:20px;border-radius:6px;background:currentColor;opacity:.9}
+.sty .k{margin-top:auto;font-weight:700;opacity:.8}
+.sty .v{font:800 52px/.95 var(--display);letter-spacing:-.04em;margin-top:6px}
+.sty .s{font:500 13px var(--mono);opacity:.75;margin-top:10px}
+.sty.a{background:var(--paper);color:var(--paper-ink)}
+.sty.a .mini{margin-top:22px;font:500 12px/1.9 var(--mono);border-top:2px dashed #cfc6b0;padding-top:12px}
+.sty.a .mini div{display:flex;justify-content:space-between}
+.sty.b{background:var(--violet);color:#fff}
+.sty.b .bars{display:flex;gap:6px;align-items:flex-end;height:90px;margin-top:26px}
+.sty.b .bars i{flex:1;background:#fff;border-radius:6px;opacity:.9}
+.sty.c{background:var(--good);color:#06240f}
+.sty.c .rank{font:800 130px/.8 var(--display);letter-spacing:-.06em;margin-top:30px}
+.sty.d{background:var(--fat);color:#2a1d00}
+.sty.d .plates{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:26px}
+.sty.d .plates span{background:#2a1d0014;border-radius:12px;padding:10px;font-weight:700;font-size:13px}
+</style>
+<section class="stories" id="stories">
+ <div class="wrap top">
+  <div class="txt"><span class="kick" data-en="Stories" data-ar="الستوريات">Stories</span><h2 data-en="Post the gains." data-ar="انشر إنجازك.">Post the gains.</h2><p data-en="Turn your day, your workout, your steps or your cheat meal into an animated story or sticker for Instagram and TikTok." data-ar="حوّل يومك أو تمرينك أو خطواتك أو وجبتك المفتوحة لستوري متحركة أو ستيكر لإنستغرام وتيك توك.">Turn your day, your workout, your steps or your cheat meal into an animated story or sticker for Instagram and TikTok.</p></div>
+  <div class="nb"><button type="button" id="pv" aria-label="Previous story"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="nx" aria-label="Next story"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ </div>
+ <div class="deck" id="deck" tabindex="0" aria-label="Story designs, example content">
+  <div class="sty a"><div class="br"><i></i>HABIBI GAINS · @YOU</div><div class="mini"><div><span>BALALEET</span><span>290</span></div><div><span>CHICKEN SALAD</span><span>410</span></div><div><span>KARAK</span><span>140</span></div><div><span>HAREES</span><span>350</span></div></div><div class="k" data-en="My day" data-ar="يومي">My day</div><div class="v">1,860</div><div class="s">KCAL · ON BUDGET</div></div>
+  <div class="sty b"><div class="br"><i></i>HABIBI GAINS · @YOU</div><div class="bars"><i style="height:40%"></i><i style="height:62%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:100%"></i></div><div class="k" data-en="Leg day" data-ar="يوم الرجل">Leg day</div><div class="v">12,400</div><div class="s">KG MOVED · 52 MIN</div></div>
+  <div class="sty c"><div class="br"><i></i>HABIBI GAINS · @YOU</div><div class="rank">#1</div><div class="k" data-en="Steps race" data-ar="سباق الخطوات">Steps race</div><div class="v">14,206</div><div class="s">STEPS · FRIENDS TODAY</div></div>
+  <div class="sty d"><div class="br"><i></i>HABIBI GAINS · @YOU</div><div class="plates"><span>Mandi</span><span>Shawarma</span><span>Karak</span><span>Luqaimat</span></div><div class="k" data-en="Cheat meal" data-ar="وجبة مفتوحة">Cheat meal</div><div class="v" data-en="Thursday" data-ar="الخميس">Thursday</div><div class="s">WITH @NOUBANI @SAIF</div></div>
+ </div>
+</section>
+
+<style>
+.prem{padding:110px 0;border-top:1px solid var(--line)}
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px}
+.bt{background:var(--card);border-radius:28px;padding:26px;box-shadow:0 0 0 1px var(--line);position:relative;overflow:hidden;transition:transform .4s var(--ease),box-shadow .3s}
+.bt:hover{transform:translateY(-4px);box-shadow:0 0 0 2px var(--violet),0 20px 40px -24px rgba(43,15,163,.45)}
+.bt i{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;margin-bottom:40px}
+.bt b{display:block;font:800 23px/1.1 var(--display);letter-spacing:-.02em}
+.bt span{display:block;color:var(--mute);margin-top:8px;font-size:16px}
+.bt.hero2{grid-row:span 2;background:var(--violet);color:#fff;box-shadow:0 8px 0 var(--violet-edge)}
+.bt.hero2 span{color:#fff;opacity:.8}
+.bt.hero2 .gd{margin-top:40px;font:800 clamp(56px,6vw,84px)/.9 var(--display);letter-spacing:-.05em}
+.bt.hero2 .gd small{display:block;font:600 14px var(--sans);letter-spacing:0;opacity:.75;margin-top:8px}
+.soon{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font:700 13px var(--mono);background:var(--card2);border-radius:10px;padding:7px 12px}
+.soon:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--fat);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.3}}
+@media (max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.bt.hero2{grid-column:1/-1;grid-row:auto}}
+@media (max-width:560px){.bento{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="prem" id="premium">
  <div class="wrap">
-  <p class="kicker" data-en="Follow along" data-ar="تابعنا">Follow along</p>
-  <h2 class="h2 d">@habibigains.app</h2>
-  <p class="sub" data-en="New reels, food breakdowns and gym content every week." data-ar="ريلز جديدة وتحليل أكلات ومحتوى جيم كل أسبوع.">New reels, food breakdowns and gym content every week.</p>
+  <span class="kick" data-en="Habibi Gains Premium" data-ar="Habibi Gains بريميوم">Habibi Gains Premium</span>
+  <h2 class="h2" data-en="A coach that plans around your day." data-ar="مدرب يخطط على يومك.">A coach that plans around your day.</h2>
+  <p class="sub" data-en="The whole app is free. Premium adds a coach for your food, your gym and your goal." data-ar="التطبيق كامل مجاني. بريميوم يضيف مدرب لأكلك وجيمك وهدفك.">The whole app is free. Premium adds a coach for your food, your gym and your goal.</p>
+  <span class="soon" data-en="COMING SOON" data-ar="قريباً">COMING SOON</span>
+  <div class="bento">
+   <div class="bt hero2"><i style="background:#fff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B2EFF" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><b data-en="Goal date" data-ar="تاريخ الهدف">Goal date</b><span data-en="See the day you'll reach your goal weight at your current pace." data-ar="شوف اليوم اللي بتوصل فيه لوزنك المستهدف بنفس وتيرتك.">See the day you'll reach your goal weight at your current pace.</span><div class="gd">14 Mar<small data-en="Example: 76 kg to 73 kg" data-ar="مثال: من ٧٦ إلى ٧٣ كجم">Example: 76 kg to 73 kg</small></div></div>
+   <div class="bt"><i style="background:var(--fat)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 1-3.5 4-3.5 8h3.5"/></svg></i><b data-en="My food plan" data-ar="خطة أكلي">My food plan</b><span data-en="Meal ideas that fit the calories you have left today, from foods you already eat." data-ar="أفكار وجبات تناسب السعرات الباقية لك اليوم، من أكل تاكله أصلاً.">Meal ideas that fit the calories you have left today, from foods you already eat.</span></div>
+   <div class="bt"><i style="background:var(--protein)"><svg width="24" height="14" viewBox="0 0 44 24" fill="#fff"><rect x="0" y="6" width="5" height="12" rx="2.5"/><rect x="8" y="1" width="8" height="22" rx="4"/><rect x="28" y="1" width="8" height="22" rx="4"/><rect x="39" y="6" width="5" height="12" rx="2.5"/><rect x="16" y="10" width="12" height="4"/></svg></i><b data-en="Training programs" data-ar="برامج التمرين">Training programs</b><span data-en="Pick your gym days and the machines your gym has, and get a program that fits." data-ar="اختر أيام الجيم والأجهزة اللي في ناديك، وخذ برنامج يناسبك.">Pick your gym days and the machines your gym has, and get a program that fits.</span></div>
+   <div class="bt"><i style="background:var(--carbs)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></i><b data-en="Insights" data-ar="التحليلات">Insights</b><span data-en="Trends, macros, your best and worst days, and a weekly report." data-ar="الاتجاهات والماكروز وأفضل وأسوأ أيامك، وتقرير أسبوعي.">Trends, macros, your best and worst days, and a weekly report.</span></div>
+   <div class="bt"><i style="background:var(--streak)"><svg width="18" height="22" viewBox="0 0 24 30" fill="#fff"><path d="M12 0c1 6 9 9 9 18a9 9 0 0 1-18 0c0-4 2-7 4-9 0 3 1 5 3 6-1-6 1-11 2-15z"/></svg></i><b data-en="Streak restores" data-ar="استرجاع السلسلة">Streak restores</b><span data-en="Two free restores every month when life gets in the way." data-ar="استرجاعين مجاناً كل شهر لما تنشغل.">Two free restores every month when life gets in the way.</span></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.follow{padding:100px 0;border-top:1px solid var(--line)}
+.follow .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.follow .h2{font-size:clamp(40px,7vw,96px);overflow-wrap:anywhere}
+.soc{display:flex;gap:12px;flex-wrap:wrap}
+.ig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;margin-top:20px}
+.ig a{aspect-ratio:1;border-radius:18px;background:var(--card2) center/cover}
+</style>
+<section class="follow">
+ <div class="wrap">
+  <div><span class="kick" data-en="Follow along" data-ar="تابعنا">Follow along</span><h2 class="h2">@habibigains.app</h2><p class="sub" data-en="New reels, food breakdowns and gym content every week." data-ar="ريلز جديدة وتحليل أكلات ومحتوى جيم كل أسبوع.">New reels, food breakdowns and gym content every week.</p></div>
+  <div class="soc"><a class="btn ink" target="_blank" rel="noopener" href="https://www.instagram.com/habibigains.app/">Instagram</a><a class="btn ink" target="_blank" rel="noopener" href="https://www.tiktok.com/@habibigains.app">TikTok</a></div>
   <div class="ig" id="ig-grid" hidden></div><span id="ig-empty" hidden></span>
-  <div class="social">
-   <a class="soc" target="_blank" rel="noopener" href="https://www.instagram.com/habibigains.app/">Instagram</a>
-   <a class="soc" target="_blank" rel="noopener" href="https://www.tiktok.com/@habibigains.app">TikTok</a>
-  </div>
  </div>
 </section>
 
-<section class="final">
+<style>
+.final{position:relative;background:var(--violet);color:#fff;text-align:center;padding:clamp(110px,14vw,180px) 0;overflow:clip;isolation:isolate}
+.final:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 80% at 50% 120%,#8A6BFF 0,transparent 60%),radial-gradient(rgba(255,255,255,.14) 1.2px,transparent 1.3px) 0 0/26px 26px}
+.final h2{font:800 clamp(60px,12vw,180px)/.86 var(--display);letter-spacing:-.055em}
+[dir=rtl] .final h2{letter-spacing:0;line-height:1.15;font-weight:700}
+.final h2 span{display:block}
+.final h2 span+span{color:transparent;-webkit-text-stroke:2px #fff}
+.final p{opacity:.85;font-size:19px;margin:28px auto 0;max-width:40ch}
+.final .ctas{justify-content:center}
+</style>
+<section class="final" data-violet>
  <div class="wrap">
-  <h2 class="h2 d"><span data-en="Your gains," data-ar="جيمك،">Your gains,</span><span data-en="your way." data-ar="على طريقتك.">your way.</span></h2>
-  <p class="sub" style="margin:26px auto 0" data-en="Free on the App Store. Arabic and English, built for the Gulf." data-ar="مجاني على App Store. بالعربي والإنجليزي، مصمم للخليج.">Free on the App Store. Arabic and English, built for the Gulf.</p>
+  <h2><span data-en="Your gains," data-ar="جيمك،">Your gains,</span><span data-en="your way." data-ar="على طريقتك.">your way.</span></h2>
+  <p data-en="Free on the App Store. Arabic and English, built for the Gulf." data-ar="مجاني على App Store. بالعربي والإنجليزي، مصمم للخليج.">Free on the App Store. Arabic and English, built for the Gulf.</p>
   <div class="ctas">
-   <a class="store" href="/download" aria-label="Download Habibi Gains on the App Store">
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="#000" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.27-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.88-1.28 1.24-2.52 1.26-2.58-.03-.01-2.4-.92-2.42-3.68zM14.08 5.83c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.27z"/></svg>
-    <span><small data-en="Download on the" data-ar="حمّله من">Download on the</small><b>App Store</b></span>
-   </a>
+   <a class="btn white store" href="download" aria-label="Download Habibi Gains on the App Store"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.77-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.27-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.39 0 1.78.74 3 .72 1.24-.02 2.02-1.12 2.78-2.23.88-1.28 1.24-2.52 1.26-2.58-.03-.01-2.4-.92-2.42-3.68zM14.08 5.83c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.27z"/></svg><span><small data-en="Download on the" data-ar="حمّله من">Download on the</small><b>App Store</b></span></a>
   </div>
  </div>
 </section>
 
 <footer>
  <div class="wrap">
-  <span data-en="© 2026 Habibi Gains, Abu Dhabi" data-ar="© 2026 Habibi Gains، أبوظبي">© 2026 Habibi Gains, Abu Dhabi</span>
-  <nav aria-label="Footer"><a href="/privacy" data-en="Privacy" data-ar="الخصوصية">Privacy</a><a href="/terms" data-en="Terms" data-ar="الشروط">Terms</a><a href="/support.html" data-en="Support" data-ar="الدعم">Support</a><a href="/delete-account.html" data-en="Delete account" data-ar="حذف الحساب">Delete account</a><a href="mailto:hello@habibigains.store">hello@habibigains.store</a></nav>
+  <a class="logo" href="#top"><span class="mark"><svg width="22" height="12" viewBox="0 0 44 24" fill="#fff" aria-hidden="true"><rect x="0" y="6" width="5" height="12" rx="2.5"/><rect x="8" y="1" width="8" height="22" rx="4"/><rect x="28" y="1" width="8" height="22" rx="4"/><rect x="39" y="6" width="5" height="12" rx="2.5"/><path d="M16 10c4 4 8 4 12 0v5c-4 4-8 4-12 0z"/></svg></span><span>Habibi Gains</span></a>
+  <div class="icons">
+   <a href="https://www.instagram.com/habibigains.app/" target="_blank" rel="noopener" aria-label="Habibi Gains on Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+   <a href="https://www.tiktok.com/@habibigains.app" target="_blank" rel="noopener" aria-label="Habibi Gains on TikTok"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2V2h-3.4v13.4a2.9 2.9 0 1 1-2-2.7V9.2a6.3 6.3 0 1 0 5.4 6.2V8.6a8.2 8.2 0 0 0 3.8 1.1V6.7z"/></svg></a>
+  </div>
+  <div class="legal">
+   <a href="support.html" data-en="Support" data-ar="الدعم">Support</a>
+   <a href="privacy" data-en="Privacy" data-ar="الخصوصية">Privacy</a>
+   <a href="terms" data-en="Terms" data-ar="الشروط">Terms</a>
+   <a href="delete-account.html" data-en="Delete account" data-ar="حذف الحساب">Delete account</a>
+   <a href="mailto:hello@habibigains.store">hello@habibigains.store</a>
+   <span data-en="© 2026 Habibi Gains, Abu Dhabi" data-ar="© 2026 Habibi Gains، أبوظبي">© 2026 Habibi Gains, Abu Dhabi</span>
+  </div>
  </div>
 </footer>
-<script src="/site.js"></script>
+
+<script src="site.js"></script>
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ar=()=>document.documentElement.lang==='ar';
+
+/* odometer counters */
+function odo(el,v){
+  const s=Math.max(0,Math.round(v)).toLocaleString('en-US');
+  if(el.dataset.len!=s.length){el.innerHTML=[...s].map(ch=>/\d/.test(ch)?'<span class="c">'+[...'0123456789'].map(d=>'<span>'+d+'</span>').join('')+'</span>':'<span>'+ch+'</span>').join('');el.dataset.len=s.length;el.offsetHeight}
+  let i=0;el.querySelectorAll(':scope>.c,:scope>span:not(.c)').forEach(n=>{const ch=s[i++];if(n.classList.contains('c'))n.style.transform='translateY(-'+(+ch)+'em)'});
+}
+const kc=$('#kc .odo'),st=$('#st .odo');
+let kcal=2450,sets=0;odo(kc,kcal);odo(st,sets);
+
+/* hero events: a bite, then a set */
+const bites=[['Karak','كرك',140,'var(--fat)'],['Shawarma','شاورما',460,'var(--protein)'],['Harees','هريس',350,'var(--carbs)'],['Luqaimat','لقيمات',310,'var(--fat)'],['Balaleet','بلاليط',290,'var(--carbs)'],['Grilled chicken','دجاج مشوي',330,'var(--protein)']];
+const lifts=[['Bench press','بنش برس','10 × 80 kg',0],['Bench press','بنش برس','8 × 90 kg',0],['Bench press','بنش برس','6 × 100 kg',1],['Squat','سكوات','5 × 140 kg',0],['Deadlift','ديدلفت','3 × 160 kg',1]];
+const slots=$$('.chip');let ev=0,bi=0,li=0;
+function fire(){
+  const slot=slots[ev%3],isBite=ev%2===0;ev++;
+  if(isBite){
+    const b=bites[bi++%bites.length];
+    if(kcal-b[2]<200){kcal=2450;odo(kc,kcal)}
+    slot.innerHTML='<i style="background:'+b[3]+'">+'+b[2]+'</i><span>'+(ar()?b[1]:b[0])+'<small>'+(ar()?'تسجّل بثانية':'logged in a second')+'</small></span>';
+    setTimeout(()=>{kcal-=b[2];odo(kc,kcal)},700);
+  }else{
+    const l=lifts[li++%lifts.length];
+    if(li%lifts.length===1){sets=0}
+    slot.innerHTML='<i style="background:var(--violet);color:#fff">'+(sets+1)+'</i><span>'+(ar()?l[1]:l[0])+(l[3]?'<b class="pr">PR</b>':'')+'<small>'+l[2]+'</small></span>';
+    setTimeout(()=>{sets++;odo(st,sets)},700);
+  }
+  slot.animate([{opacity:0,transform:'translateY(14px) scale(.7)'},{opacity:1,transform:'none',offset:.18},{opacity:1,transform:'none',offset:.72},{opacity:0,transform:'translate(var(--fx,0),var(--fy,0)) scale(.5)'}],{duration:2600,easing:'cubic-bezier(.22,1,.36,1)'});
+}
+$('.s1').style.cssText+='--fx:60px;--fy:30px';$('.s2').style.cssText+='--fx:-60px;--fy:0px';$('.s3').style.cssText+='--fx:60px;--fy:-40px';
+if(!RM){fire();setInterval(()=>{if(!document.hidden&&heroOn)fire()},2000)}
+let heroOn=true;new IntersectionObserver(e=>{heroOn=e[0].isIntersecting}).observe($('#top'));
+
+/* phone tilt with the pointer, flattens as you scroll */
+const hp=$('#heroPhone');
+if(!RM&&matchMedia('(pointer:fine)').matches){
+  $('#top').addEventListener('pointermove',e=>{const r=innerWidth,h=innerHeight,x=e.clientX/r-.5,y=e.clientY/h-.5;hp.style.setProperty('--ry',(-16+x*18)+'deg');hp.style.setProperty('--rx',(8-y*12)+'deg')});
+}
+
+/* nav colour over violet bands */
+const nav=$('#nav'),vb=$$('[data-violet]');
+function navTone(){const y=36;nav.classList.toggle('on-violet',vb.some(s=>{const r=s.getBoundingClientRect();return r.top<=y&&r.bottom>=y}))}
+
+/* marquee */
+const dishes=[['Karak',140,'fat'],['Shawarma',460,'protein'],['Harees',350,'carbs'],['Luqaimat',310,'fat'],['Mandi',520,'protein'],['Balaleet',290,'carbs'],['Chicken machboos',780,'protein'],['Chebab',230,'carbs'],['Grilled chicken',330,'protein'],['Greek yogurt',95,'protein'],['Dates, 3',200,'carbs'],['Hummus',170,'fat']];
+const dishesAr=[['كرك',140,'fat'],['شاورما',460,'protein'],['هريس',350,'carbs'],['لقيمات',310,'fat'],['مندي',520,'protein'],['بلاليط',290,'carbs'],['مچبوس دجاج',780,'protein'],['چباب',230,'carbs'],['دجاج مشوي',330,'protein'],['زبادي يوناني',95,'protein'],['تمر، ٣',200,'carbs'],['حمص',170,'fat']];
+const pill=(d,a)=>'<span class="dsh'+(a?' ar':'')+'"><i style="background:var(--'+d[2]+')"></i>'+d[0]+'<em>'+d[1]+' kcal</em></span>';
+$('#mq1').innerHTML=(dishes.map(d=>pill(d)).join('')).repeat(2);
+$('#mq2').innerHTML=(dishesAr.map(d=>pill(d,1)).join('')).repeat(2);
+
+/* the reel */
+const CH=[
+ ['1-today','var(--violet)',"Your day, printed like a receipt.","يومك، مطبوع مثل الفاتورة.","Calories, macros and steps at a glance. Swipe between Plate, Receipt and Glass.","السعرات والماكروز والخطوات بنظرة وحدة. اسحب بين الصحن والفاتورة والكاس.","Today","اليوم"],
+ ['2-steps-race','var(--good)',"Race the world, one step at a time.","سابق العالم، خطوة بخطوة.","Friends, your country, the whole world. Share your spot when you're on top.","ربعك، دولتك، العالم كله. وشارك مركزك لما تكون فوق.","Steps race","سباق الخطوات"],
+ ['3-widgets','var(--carbs)',"Log without opening the app.","سجّل بدون ما تفتح التطبيق.","Calories left and steps right on your Lock Screen, plus a quick water button.","السعرات الباقية والخطوات على شاشة القفل، مع زر سريع للماي.","Widgets","الويدجت"],
+ ['4-diary','var(--fat)',"Gulf food, counted right.","أكل الخليج، محسوب صح.","Search millions of foods, scan a barcode, or tap the Gulf dishes already in.","دوّر بين ملايين الأكلات، امسح الباركود، أو اختار من أكلات الخليج الموجودة.","Food diary","يوميات الأكل"],
+ ['5-progress','var(--protein)',"See the trend, not the noise.","شوف الاتجاه، مو التذبذب.","Your 7-day average keeps you honest when the scale jumps around.","متوسط ٧ أيام يخليك صادق مع نفسك لما الميزان يتلخبط.","Progress","التقدم"],
+ ['6-profile','var(--streak)',"Climb the ranks with your crew.","اطلع الرتب مع ربعك.","Streaks, PRs and ranks from Bronze to Sapphire, right on your profile.","ستريكات وأرقام قياسية ورتب من البرونز للياقوت، على ملفك.","Profile","الملف"]];
+const scr=$('#reelScr'),chs=$('#chs'),toc=$('#toc'),ticks=$('#ticks');
+scr.insertAdjacentHTML('beforeend',CH.map((c,i)=>'<img src="img/'+c[0]+'-720.webp" srcset="img/'+c[0]+'-420.webp 420w, img/'+c[0]+'-720.webp 720w" sizes="320px" alt="'+c[2].replace(/"/g,'')+'" width="720" height="1569" loading="'+(i?'lazy':'eager')+'">').join(''));
+chs.innerHTML=CH.map((c,i)=>'<div class="ch"><span class="n">0'+(i+1)+' / 06</span><h3 data-en="'+c[2]+'" data-ar="'+c[3]+'">'+c[2]+'</h3><p data-en="'+c[4]+'" data-ar="'+c[5]+'">'+c[4]+'</p></div>').join('');
+toc.innerHTML=CH.map((c,i)=>'<li><button type="button" data-i="'+i+'" data-en="'+c[6]+'" data-ar="'+c[7]+'">'+c[6]+'</button></li>').join('');
+ticks.innerHTML=CH.map(()=>'<i></i>').join('');
+const imgs=$$('#reelScr img'),chEls=$$('.ch'),tocEls=$$('#toc li'),tkEls=$$('#ticks i'),reel=$('#reel');
+let cur=-1;
+function setCh(i){if(i===cur)return;imgs.forEach((m,k)=>{m.classList.toggle('was',k===cur);m.classList.toggle('on',k===i)});cur=i;
+  chEls.forEach((c,k)=>c.classList.toggle('on',k===i));tocEls.forEach((c,k)=>c.classList.toggle('on',k===i));tkEls.forEach((c,k)=>c.classList.toggle('on',k<=i));
+  $('#tcn').textContent='0'+(i+1);$('#blob').style.setProperty('--bc',CH[i][1]);}
+function reelPos(){const r=reel.getBoundingClientRect(),len=r.height-innerHeight,p=Math.min(.999,Math.max(0,-r.top/len));setCh(Math.floor(p*CH.length))}
+toc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,len=reel.offsetHeight-innerHeight;scrollTo({top:reel.getBoundingClientRect().top+scrollY+len*(i+.5)/CH.length,behavior:RM?'auto':'smooth'})});
+setCh(0);
+function langGen(){const l=ar()?'ar':'en';$$('#chs [data-en],#toc [data-en]').forEach(e=>{const v=e.getAttribute('data-'+l);if(v!==null)e.textContent=v})}langGen();
+
+/* play-once moments */
+function once(el,fn,th=.45){if(!el)return;const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){o.disconnect();fn()}},{threshold:th});o.observe(el)}
+once($('#rcpt'),()=>{const rows=$$('#rcpt .rl');rows.forEach((r,i)=>setTimeout(()=>r.classList.add('in'),RM?0:i*260));setTimeout(()=>{$('#stamp').classList.add('in');$('#bank .bar i').style.width='100%'},RM?0:rows.length*260+200)});
+once($('#rec'),()=>{const s=$$('#rec .set');let t=0;s.forEach((x,i)=>setTimeout(()=>{x.classList.add('done');restRun()},RM?0:(t+=1300)));setTimeout(()=>$('#prb').classList.add('in'),RM?0:t+700)});
+function restRun(){const a=$('#arc'),r=$('#rest');if(RM){return}let s=90;a.style.transition='none';a.style.strokeDashoffset=0;a.offsetHeight;a.style.transition='';const id=setInterval(()=>{s-=7;if(s<=0){s=90;clearInterval(id)}a.style.strokeDashoffset=176*(1-s/90);r.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},90)}
+once($('.big'),()=>{const n=$('#sn');let v=0;if(RM){n.textContent=21}else{const id=setInterval(()=>{n.textContent=++v;if(v>=21)clearInterval(id)},55)}$$('.pair').forEach((p,i)=>setTimeout(()=>p.classList.add('in'),RM?0:500+i*180))});
+
+/* stories deck */
+const deck=$('#deck');
+function step(d){const c=deck.querySelector('.sty');const w=c.offsetWidth+22;deck.scrollBy({left:(ar()?-d:d)*w,behavior:RM?'auto':'smooth'})}
+$('#pv').onclick=()=>step(-1);$('#nx').onclick=()=>step(1);
+deck.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(ar()?-1:1)}if(e.key==='ArrowLeft'){e.preventDefault();step(ar()?1:-1)}});
+
+/* scroll loop */
+let tick=false;
+function onScroll(){if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;navTone();reelPos();
+  if(!RM){const y=Math.min(1,scrollY/(innerHeight*.9));hp.style.setProperty('--rz',(2-2*y)+'deg')}})}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+document.addEventListener('hg-lang',()=>{langGen();onScroll()});
+}
+</script>
 </body>
 </html>
