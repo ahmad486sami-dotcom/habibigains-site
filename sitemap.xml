@@ -1,8 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://habibigains.store/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://habibigains.store/support.html</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://habibigains.store/privacy.html</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://habibigains.store/terms.html</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://habibigains.store/delete-account.html</loc><changefreq>yearly</changefreq></url>
+  <url><loc>https://habibigains.store/help/</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://habibigains.store/help/how-we-calculate.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://habibigains.store/help/set-up-your-plan.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://habibigains.store/help/logging-food.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://habibigains.store/help/apple-health-and-watches.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://habibigains.store/help/streaks.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://habibigains.store/help/steps-race.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://habibigains.store/help/ranks-and-achievements.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://habibigains.store/help/widgets.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://habibigains.store/help/siri.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://habibigains.store/help/sharing-stories.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://habibigains.store/help/delete-account.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://habibigains.store/help/export-your-data.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://habibigains.store/help/who-can-see-what.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://habibigains.store/help/premium-and-billing.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://habibigains.store/help/invite-links.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://habibigains.store/help/daily-calories.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://habibigains.store/help/weight-change-pace.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://habibigains.store/help/calorie-bank.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://habibigains.store/help/measured-metabolism.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://habibigains.store/help/protein-target.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://habibigains.store/help/calorie-floor.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://habibigains.store/help/meal-timing.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://habibigains.store/help/creatine-and-caffeine.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://habibigains.store/help/water-goal.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://habibigains.store/help/exercise-and-steps.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://habibigains.store/help/fasting-stages.html</loc><changefreq>monthly</changefreq></url>
 </urlset>
