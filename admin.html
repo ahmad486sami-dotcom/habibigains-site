@@ -137,8 +137,8 @@
   }
 
   // ── tabs ──
-  var TABS = [['text', 'App text'], ['look', 'Colour'], ['today', 'Today order'], ['banner', 'Home banner'], ['news', "What's new"], ['switches', 'Switches'], ['push', 'Push']];
-  var current = 'text';
+  var TABS = [['stats', 'Users'], ['text', 'App text'], ['look', 'Colour'], ['today', 'Today order'], ['banner', 'Home banner'], ['news', "What's new"], ['switches', 'Switches'], ['push', 'Push']];
+  var current = 'stats';
   function shell() {
     var bar = h('div', { class: 'tabs' }, TABS.map(function (t) {
       return h('button', { class: 'tab' + (t[0] === current ? ' on' : ''), text: t[1], onclick: function () { current = t[0]; shell(); } });
@@ -148,7 +148,42 @@
       h('div', { class: 'row between', style: 'margin:6px 0 10px' }, [h('h1', { text: 'Control room' }),
         h('button', { class: 'btn ghost sm', text: 'Sign out', onclick: safe(async function () { await SB.auth.signOut(); loginView(); }) })]),
       bar, body);
-    ({ text: textTab, look: lookTab, today: todayTab, banner: bannerTab, news: newsTab, switches: switchesTab, push: pushTab })[current](body);
+    ({ stats: statsTab, text: textTab, look: lookTab, today: todayTab, banner: bannerTab, news: newsTab, switches: switchesTab, push: pushTab })[current](body);
+  }
+
+  // Users: joiners per day + active/inactive (owner_stats is owner-only on the server; test/review accounts left out).
+  async function statsTab(root) {
+    root.appendChild(h('p', { class: 'muted', text: 'Loading…' }));
+    var r = await SB.rpc('owner_stats', { days: 14 });
+    if (r.error) { root.replaceChildren(h('div', { class: 'card' }, [h('p', { class: 'muted', text: 'Only the owner can see this.' })])); return; }
+    var d = r.data, filter = 'all';
+    var max = Math.max(1, ...d.per_day.map(function (x) { return x.n; }));
+    var bars = h('div', { style: 'display:flex;align-items:flex-end;gap:6px;height:120px;margin-top:12px' }, d.per_day.map(function (x) {
+      var dt = new Date(x.day + 'T00:00:00');
+      return h('div', { style: 'flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end' }, [
+        h('div', { class: 'small', style: 'font-weight:700;color:' + (x.n ? 'var(--text)' : 'var(--faint)'), text: String(x.n) }),
+        h('div', { style: 'width:100%;border-radius:8px;background:' + (x.day === d.today ? 'var(--accent)' : 'var(--card2)') + ';height:' + Math.max(4, Math.round(x.n / max * 80)) + 'px' }),
+        h('div', { class: 'faint', style: 'font-size:10px', text: dt.getDate() + '/' + (dt.getMonth() + 1) })]);
+    }));
+    function stat(label, n, f, col) {
+      return h('div', { class: 'card', style: 'margin:0;cursor:pointer;' + (filter === f ? 'border-color:var(--accent)' : ''), onclick: function () { filter = f; draw(); } }, [
+        h('div', { class: 'small muted', text: label }), h('div', { class: 'big', style: 'font-size:34px;color:' + col, text: String(n) })]);
+    }
+    var top = h('div'), list = h('div', { class: 'list' });
+    function draw() {
+      top.replaceChildren(h('div', { class: 'grid2', style: 'grid-template-columns:1fr 1fr' }, [
+        stat('New today', d.joined_today, 'today', 'var(--accent)'), stat('Total users', d.total, 'all', 'var(--text)'),
+        stat('Active (7 days)', d.active, 'active', 'var(--good)'), stat('Inactive', d.inactive, 'inactive', 'var(--bad)')]));
+      var rows = d.users.filter(function (u) { return filter === 'all' || (filter === 'active' && u.active) || (filter === 'inactive' && !u.active) || (filter === 'today' && u.new_today); });
+      list.replaceChildren.apply(list, rows.length ? rows.map(function (u) {
+        return h('div', { class: 'row between' }, [h('div', {}, [h('strong', { text: u.name }), h('div', { class: 'small faint', text: (u.username ? '@' + u.username + ' · ' : '') + 'joined ' + u.joined })]),
+          h('span', { class: 'badge', style: u.active ? 'background:rgba(61,220,151,.16);color:var(--good)' : 'background:rgba(255,77,109,.14);color:var(--bad)', text: u.active ? 'Active' : (u.last_active ? 'Last ' + u.last_active.slice(5).split('-').reverse().join('/') : 'Never') })]);
+      }) : [h('p', { class: 'muted small', text: 'Nobody here.' })]);
+    }
+    draw();
+    root.replaceChildren(top, h('div', { class: 'card' }, [h('h2', { text: 'New joiners, last 14 days' }), bars]),
+      h('div', { class: 'card' }, [h('div', { class: 'row between' }, [h('h2', { text: 'People' }), h('button', { class: 'btn ghost sm', text: 'Refresh', onclick: function () { shell(); } })]), list]),
+      h('p', { class: 'small faint', text: 'Active = used the app in the last 7 days (Dubai time). Test and review accounts are left out.' }));
   }
 
   // App text: every line from the app's text file, with its default; an override goes live on every phone.
