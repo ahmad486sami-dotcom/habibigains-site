@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Signing in · Habibi Gains</title>
+<style>html,body{margin:0;height:100%;background:#0B0B0F;color:#fff;font:600 16px -apple-system,system-ui,sans-serif;display:flex;align-items:center;justify-content:center}p{opacity:.7}</style>
+</head><body><p>Signing in…</p>
+<script>
+// The app opens this page for Google sign-in so iOS shows "habibigains.store" instead of the server address.
+// It only forwards to our own Supabase sign-in page (no open redirect).
+(function () {
+  var u = new URLSearchParams(location.search).get('u') || '';
+  var ok = /^https:\/\/ekeybuzzxyzyuwczqnrz\.supabase\.co\/auth\/v1\/authorize\?/.test(u);
+  if (ok) location.replace(u); else document.querySelector('p').textContent = 'Open the Habibi Gains app to sign in.';
+})();
+</script>
+</body></html>
