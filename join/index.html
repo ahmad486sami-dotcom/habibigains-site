@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Join the steps race – Habibi Gains</title>
+<meta name="description" content="A giant race you run in real life. Every step moves you. Free on iPhone.">
+<link rel="canonical" href="https://habibigains.store/join/">
+<meta property="og:title" content="Join the steps race 👟">
+<meta property="og:description" content="A giant race you run in real life. Every step moves you. Free on iPhone.">
+<meta property="og:url" content="https://habibigains.store/join/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://habibigains.store/join/preview.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#040616">
+<link rel="icon" href="/favicon.svg"><link rel="apple-touch-icon" href="/logo.png">
+<link rel="preload" as="image" href="race.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#040616}
+body{font-family:"Bricolage Grotesque",system-ui,sans-serif;color:#fff;-webkit-text-size-adjust:100%}
+main{position:relative;min-height:100vh;min-height:100svh;max-width:520px;margin:auto;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:max(28px,env(safe-area-inset-top)) 22px max(24px,env(safe-area-inset-bottom));isolation:isolate}
+.bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 78%}
+main:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#040616cc 0,#04061633 34%,transparent 52%,#04061699 74%,#040616f2 100%)}
+.top{text-align:center}
+.brand{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15px}
+.brand img{width:30px;height:30px;border-radius:8px}
+h1{font:400 clamp(64px,21vw,112px)/.98 Anton,Impact,sans-serif;letter-spacing:.5px;margin-top:14px;text-shadow:0 4px 0 #000,0 10px 30px #000a}
+.top p,.note{text-wrap:balance}
+.top p{font-weight:500;font-size:18px;margin-top:10px;text-shadow:0 2px 10px #000}
+.go{position:relative;display:block;overflow:hidden;text-align:center;text-decoration:none;color:#fff;background:#e5131d;font-weight:700;font-size:21px;padding:19px 16px;border-radius:18px;box-shadow:0 6px 0 #8f0a11,0 18px 40px #e5131d66}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 #8f0a11}
+.go:focus-visible{outline:3px solid #ffd628;outline-offset:3px}
+.go i{position:absolute;left:0;bottom:0;height:4px;width:0;background:#ffd628}
+.auto .go i{width:100%;transition:width 1.5s linear}
+.note{text-align:center;font-size:15px;line-height:1.45;margin-top:16px;min-height:44px;color:#ffffffd9}
+.note a{color:#ffd628}
+@media (max-height:640px){h1{font-size:54px;margin-top:8px}.top p{font-size:15px;margin-top:4px}main{padding-top:14px}.brand img{width:24px;height:24px}.bg{object-position:50% 58%}}
+@media (prefers-reduced-motion:reduce){.auto .go i{transition:none}}
+</style>
+</head>
+<body>
+<main id="m">
+ <img class="bg" src="race.webp" alt="" width="900" height="1600">
+ <div class="top">
+  <span class="brand"><img src="/logo.png" alt="" width="30" height="30">Habibi Gains</span>
+  <h1>STEPS RACE.</h1>
+  <p>You run it in real life. Every step moves you.</p>
+ </div>
+ <div>
+  <a class="go" id="go" href="https://apps.apple.com/app/id6832190443">Join the race<i></i></a>
+  <p class="note" id="note">Free on iPhone. Install it, open the steps race, tap Join.</p>
+ </div>
+</main>
+<script>
+/* To change where this page sends people, edit only this link (and the one on the button above). */
+var APP="https://apps.apple.com/app/id6832190443",ua=navigator.userAgent,note=document.getElementById('note'),seen=false;
+document.getElementById('go').href=APP;
+try{seen=sessionStorage.getItem('join')==='1'}catch(e){}
+if(/Android/i.test(ua)){
+  note.innerHTML='Habibi Gains is on iPhone only for now. Send this page to a friend with an iPhone, or <a href="https://www.instagram.com/habibigains.app/">follow us</a>.';
+}else if(/iPhone|iPod|iPad/i.test(ua)&&!seen){
+  note.textContent='Opening the App Store… If nothing happens, tap the button.';
+  requestAnimationFrame(function(){document.getElementById('m').classList.add('auto')});
+  setTimeout(function(){try{sessionStorage.setItem('join','1')}catch(e){}location.href=APP},1600);
+}
+</script>
+</body>
+</html>
