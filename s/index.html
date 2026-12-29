@@ -114,6 +114,17 @@ var LINKS = {
   try { localStorage.setItem('hg_s_last', i); } catch(e){}
   document.getElementById('line').textContent = W.lines[i];
 
+  /* Counts scans for the owner's Control room: a random number per phone, nothing about the person.
+     Open /s/#me once on your own phone and it is never counted (undo with /s/#notme). */
+  var ME = false; try { if (location.hash === '#me') localStorage.setItem('hg_s_me', '1'); if (location.hash === '#notme') localStorage.removeItem('hg_s_me'); ME = !!localStorage.getItem('hg_s_me'); } catch(e){}
+  var VID = null; try { VID = localStorage.getItem('hg_s_id'); if (!VID) { VID = crypto.randomUUID(); localStorage.setItem('hg_s_id', VID); } } catch(e){ try { VID = crypto.randomUUID(); } catch(x){} }
+  function hit(what){
+    if (ME || !VID) return;
+    try { fetch('https://ekeybuzzxyzyuwczqnrz.supabase.co/rest/v1/rpc/shirt_hit', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', apikey: 'sb_publishable_EXuzbg-O8Gc6yGmFSwG73Q_1IKL3HUi' },
+      body: JSON.stringify({ p_visitor: VID, p_what: what, p_phone: ANDROID ? 'android' : /iPhone|iPad|iPod/.test(navigator.userAgent) ? 'iphone' : 'other' }) }).catch(function(){}); } catch(e){}
+  }
+  hit('open');
+
   var goal = document.getElementById('goal'), fill = document.getElementById('fill'), why = document.getElementById('why');
   [goal.querySelector('.base'), fill].forEach(function(box){ W.goal.forEach(function(w){ var x = document.createElement('span'); x.textContent = w; box.appendChild(x); }); });
   var done = {}; try { done = JSON.parse(localStorage.getItem('hg_s_done') || '{}'); } catch(e){}
@@ -132,7 +143,7 @@ var LINKS = {
     if (done[k]) b.classList.add('done');
     ['pointerdown','pointerup','pointercancel','pointerleave'].forEach(function(e){ b.addEventListener(e, function(){ S.press = e === 'pointerdown' ? k : null; }); });
     b.addEventListener('click', function(e){
-      var fresh = !done[k]; done[k] = 1; b.classList.add('done');
+      hit(k); var fresh = !done[k]; done[k] = 1; b.classList.add('done');
       try { localStorage.setItem('hg_s_done', JSON.stringify(done)); } catch(x){}
       level(); if (fresh && navigator.vibrate) navigator.vibrate(15); if (fresh && count() === 3) burst(null, 180);
       // the switch gets half a second to roll across, then the link opens

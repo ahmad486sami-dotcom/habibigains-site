@@ -185,7 +185,8 @@
   var GOOD = 'rgba(61,220,151,.16)', BAD = 'rgba(255,77,109,.14)', GREY = 'rgba(255,255,255,.08)';
   async function statsTab(root) {
     root.appendChild(h('p', { class: 'muted', text: 'Loading…' }));
-    var both = await Promise.all([SB.rpc('owner_stats', { days: 14 }), SB.rpc('owner_active_days', { days: 14 })]), r = both[0];
+    var both = await Promise.all([SB.rpc('owner_stats', { days: 14 }), SB.rpc('owner_active_days', { days: 14 }), SB.rpc('owner_shirt_stats', { days: 14 })]), r = both[0], sh = both[2].error ? null : both[2].data;
+    try { localStorage.setItem('hg_s_me', '1'); } catch (e) {} // your own visits to the shirt page are not counted from this browser
     if (r.error) { root.replaceChildren(h('div', { class: 'card' }, [h('p', { class: 'muted', text: 'Only the owner can see this.' })])); return; }
     var d = r.data, act = both[1].error ? null : both[1].data, filter = 'all', picked = d.today;
     function stat(label, n, f, col) {
@@ -213,8 +214,16 @@
         return person(u, 'joined ' + u.joined, n == null ? 'Never' : n <= 0 ? 'Today' : n === 1 ? 'Yesterday' : n < 7 ? n + ' days ago' : +u.last_active.slice(8) + ' ' + MON[+u.last_active.slice(5, 7) - 1], u.active ? 'var(--good)' : 'var(--bad)', u.active ? GOOD : BAD);
       }) : [h('p', { class: 'muted small', text: 'Nobody here.' })]);
     }
+    function pair(a, b) { return h('div', { class: 'row between' }, [h('span', { text: a }), h('strong', { text: b })]); }
+    function share(n) { return n + (sh.people ? ' (' + Math.round(n / sh.people * 100) + '%)' : ''); }
+    var shirt = h('div', { class: 'card' }, !sh ? [h('h2', { text: 'Shirt scans' }), h('p', { class: 'muted small', text: 'Could not load this part. Tap Refresh.' })] : [
+      h('h2', { text: 'Shirt scans' }), h('div', { class: 'big', style: 'font-size:44px;line-height:1.05;color:var(--accent)', text: String(sh.people) }),
+      h('p', { class: 'small muted', text: (sh.people === 1 ? 'person' : 'people') + ' in total · ' + sh.people_today + ' today' + (sh.last_at ? ' · last one ' + sh.last_at : '') }),
+      dayBars(sh.per_day, sh.today),
+      h('div', { class: 'list', style: 'margin-top:14px' }, [pair('Tapped Download the app', share(sh.app)), pair('Tapped Instagram', share(sh.instagram)), pair('Tapped TikTok', share(sh.tiktok)), pair('iPhone / Android', sh.iphone + ' / ' + sh.android)]),
+      h('p', { class: 'small faint', style: 'margin-top:10px', text: 'Counts phones that open the shirt page. A tap is not always a download or a follow.' })]);
     draw(); drawDay();
-    root.replaceChildren(top, daily, h('div', { class: 'card' }, [h('h2', { text: 'New joiners, last 14 days' }), dayBars(d.per_day, d.today)]),
+    root.replaceChildren(top, shirt, daily, h('div', { class: 'card' }, [h('h2', { text: 'New joiners, last 14 days' }), dayBars(d.per_day, d.today)]),
       h('div', { class: 'card' }, [h('div', { class: 'row between' }, [h('h2', { text: 'People' }), h('button', { class: 'btn ghost sm', text: 'Refresh', onclick: function () { shell(); } })]), h('p', { class: 'small muted', text: 'The label is the last day they used the app.' }), list]),
       h('p', { class: 'small faint', text: 'Logged = added food, water, weight or training. Opened = only opened the app. Dubai time. Test and review accounts are left out.' }));
   }
