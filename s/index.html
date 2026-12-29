@@ -4,29 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#060607">
 <title>👀</title>
 <link rel="icon" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
 <script>
 /* ===== EDIT YOUR LINKS HERE (between the quotes), then Commit ===== */
 var LINKS = {
   appstore:  "https://apps.apple.com/app/id6832190443",
+  website:   "https://habibigains.store/",
   instagram: "https://www.instagram.com/habibigains.app/",
   tiktok:    "https://www.tiktok.com/@habibigains.app"
 };
 /* =================================================================== */
 </script>
+<link rel="preload" href="/s/big.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root{--bg:#000;--card:#141619;--card2:#1B1E22;--hair:#24272C;--text:#F5F5F2;--muted:#9BA1A6;--red:#E31B23;--good:#4ADE80}
+  @font-face{font-family:Big;src:url(/s/big.woff2) format("woff2");font-weight:800;font-display:swap}
+  :root{--bg:#060607;--card:#17171A;--hair:#26262B;--text:#fff;--muted:#A9A9B2;--or:#FF5A1F}
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   html,body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100%}
   body{min-height:100svh;display:flex;justify-content:center;padding:max(28px,env(safe-area-inset-top)) 20px max(28px,env(safe-area-inset-bottom));overflow-x:hidden}
-  body::before{content:"";position:fixed;inset:-20% -20% auto;height:70vh;background:radial-gradient(closest-side,rgba(227,27,35,.28),transparent 70%);pointer-events:none;z-index:0}
+  body::before{content:"";position:fixed;inset:-20% -20% auto;height:70vh;background:radial-gradient(closest-side,rgba(255,90,31,.30),transparent 70%);pointer-events:none;z-index:0}
   .wrap{position:relative;z-index:1;width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;text-align:center}
-  .eyes{display:flex;gap:14px;margin-top:22px;opacity:0;transform:scale(.6) translateY(10px);animation:pop .7s .05s cubic-bezier(.2,1.5,.4,1) forwards;filter:drop-shadow(0 18px 30px rgba(227,27,35,.22))}
+  .eyes{display:flex;gap:14px;margin-top:6px;opacity:0;transform:scale(.6) translateY(10px);animation:pop .7s .05s cubic-bezier(.2,1.5,.4,1) forwards;filter:drop-shadow(0 18px 30px rgba(255,90,31,.24))}
   @keyframes pop{to{opacity:1;transform:none}}
   .eye{position:relative;width:74px;height:92px;border-radius:50%;overflow:hidden;background:radial-gradient(120% 100% at 35% 28%,#fff 0%,#F2F1EC 55%,#C9C8C2 100%);box-shadow:inset 0 -6px 12px rgba(0,0,0,.18),inset 0 3px 6px rgba(255,255,255,.9),0 0 0 3px #0A0B0D,0 0 0 4px rgba(255,255,255,.07)}
   .iris{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#120a06 0 30%,#3b2414 40%,#7a4a26 60%,#9c6a3a 72%,#4a2c17 88%,#1c110a 100%);box-shadow:0 0 0 2px #0d0805,0 2px 6px rgba(0,0,0,.35);will-change:transform}
@@ -37,29 +40,30 @@ var LINKS = {
   .lid{position:absolute;left:-10%;width:120%;height:58%;background:linear-gradient(#0A0B0D,#16181c);transition:transform .09s ease-in;will-change:transform}
   .lid.top{top:0;transform:translateY(-102%);border-radius:0 0 50% 50%/0 0 36% 36%;box-shadow:0 3px 0 #000,0 6px 10px rgba(0,0,0,.35)}
   .lid.bot{bottom:0;transform:translateY(102%);border-radius:50% 50% 0 0/36% 36% 0 0;box-shadow:0 -2px 0 #000}
-  .line{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:800;font-size:30px;line-height:1.08;letter-spacing:-.02em;margin:22px 0 0;min-height:2.2em;opacity:0;transform:translateY(10px);animation:in .6s .25s cubic-bezier(.2,.8,.2,1) forwards}
-  .ask{margin-top:18px;opacity:0;animation:in .6s .55s cubic-bezier(.2,.8,.2,1) forwards}
-  .ask b{display:block;font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:22px;font-weight:800}
-  .ask span{display:block;color:var(--muted);font-size:16px;margin-top:6px}
+  .line{text-wrap:balance;font-family:Big,Inter,sans-serif;font-weight:800;font-size:30px;line-height:1.08;letter-spacing:-.02em;margin:18px 0 0;min-height:2.2em;opacity:0;transform:translateY(10px);animation:in .6s .25s cubic-bezier(.2,.8,.2,1) forwards}
   @keyframes in{to{opacity:1;transform:none}}
-  .btns{width:100%;display:flex;flex-direction:column;gap:12px;margin-top:28px}
-  .btn{position:relative;display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border-radius:20px;background:var(--card);border:1.5px solid var(--hair);color:var(--text);text-decoration:none;font-weight:700;font-size:17px;text-align:left;opacity:0;transform:translateY(14px);animation:in .55s cubic-bezier(.2,.8,.2,1) forwards;transition:transform .15s,border-color .2s,background .2s}
-  .btn:nth-child(1){animation-delay:.8s}.btn:nth-child(2){animation-delay:.92s}.btn:nth-child(3){animation-delay:1.04s}
-  .btn:active{transform:scale(.97)}
-  .btn.main{background:var(--red);border-color:var(--red)}
-  .btn .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.08)}
-  .btn.main .ic{background:rgba(0,0,0,.18)}
-  .btn .ic svg{width:24px;height:24px;fill:currentColor}
-  .btn .t{flex:1;line-height:1.2}
-  .btn .t small{display:block;font-weight:500;font-size:13px;opacity:.75;margin-top:2px}
-  .btn .ck{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.25);display:grid;place-items:center;flex:none;font-size:15px;transition:all .25s}
-  .btn.done{border-color:var(--good)}
-  .btn.done .ck{background:var(--good);border-color:var(--good);color:#000}
-  .btn.done .ck::after{content:"✓";font-weight:800}
-  .legend{margin-top:26px;font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:800;font-size:28px;opacity:0;transform:scale(.6);transition:all .45s cubic-bezier(.2,1.4,.4,1)}
-  .legend.on{opacity:1;transform:none}
-  .foot{margin-top:auto;padding-top:34px;color:#5E6268;font-size:12px;display:flex;align-items:center;gap:8px}
-  .foot img{width:22px;height:22px;border-radius:6px}
+  /* the goal: white words that fill with orange, one step per link */
+  .goal{position:relative;width:100%;margin-top:20px;font-family:Big,Alexandria,sans-serif;font-weight:800;font-size:20vw;line-height:.88;letter-spacing:-.045em;opacity:0;transform:translateY(16px);animation:in .7s .5s cubic-bezier(.2,.8,.2,1) forwards}
+  .goal span{display:block;white-space:nowrap}
+  .goal .fill{position:absolute;inset:0 -.1em;padding:0 .1em .12em;margin-bottom:-.12em;color:transparent;-webkit-background-clip:text;background-clip:text;background-repeat:repeat-x,no-repeat;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='18' viewBox='0 0 160 18'%3E%3Cpath d='M0 9C27 -2 53 -2 80 9S133 20 160 9V18H0Z' fill='%23FF5A1F'/%3E%3C/svg%3E"),linear-gradient(#FF5A1F,#FF5A1F);
+    background-size:160px 18px,100% var(--h,0px);background-position:0 calc(100% - var(--h,0px) + 1px),0 100%;transition:background-size 1.1s cubic-bezier(.3,1.25,.5,1),background-position 1.1s cubic-bezier(.3,1.25,.5,1)}
+  .goal .fill.wave{animation:wave 3.2s linear infinite}
+  @keyframes wave{to{background-position:160px calc(100% - var(--h,0px) + 1px),0 100%}}
+  .why{margin-top:18px;font-size:17px;line-height:1.4;font-weight:500;color:var(--muted);text-wrap:balance;opacity:0;animation:in .6s .75s cubic-bezier(.2,.8,.2,1) forwards}
+  .btns{width:100%;margin-top:20px}
+  .btn{display:flex;align-items:center;gap:12px;width:100%;min-height:66px;padding:12px 2px;color:var(--text);text-decoration:none;text-align:start;font-weight:700;font-size:20px;border-bottom:1.5px solid var(--hair);opacity:0;transform:translateY(14px);animation:in .55s cubic-bezier(.2,.8,.2,1) forwards;touch-action:manipulation}
+  .btn:last-child{border-bottom:0}
+  .btn:nth-child(1){animation-delay:.9s}.btn:nth-child(2){animation-delay:1s}.btn:nth-child(3){animation-delay:1.08s}.btn:nth-child(4){animation-delay:1.16s}
+  .btn .t{flex:1;min-width:0;line-height:1.2} .btn small{display:block;font-weight:500;font-size:14px;color:var(--muted);margin-top:2px}
+  .btn .ar{width:24px;height:24px;flex:none;color:var(--muted);transition:transform .2s} .btn:active .ar{transform:translate(3px,-3px)}
+  .btn.main{min-height:78px;padding:14px 22px;border:0;border-radius:28px;background:var(--or);color:#0A0A0C;font-size:22px;font-weight:800;margin-bottom:6px;box-shadow:0 5px 0 #A83508;transition:box-shadow .12s,translate .12s}
+  .btn.main:active{translate:0 4px;box-shadow:0 1px 0 #A83508} .btn.main small{color:#0A0A0C;font-weight:600} .btn.main .ar{color:#0A0A0C}
+  .btn.done .ar path{d:path("M5 12.5l4.5 4.5L19 7.5")} .btn.done:not(.main) .ar{color:var(--or)}
+  .btn:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:14px}
+  .foot{margin-top:auto;padding-top:26px;color:#8D8D97;font-size:14px}
+  [dir=rtl] .line,[dir=rtl] .goal,[dir=rtl] body{font-family:Alexandria,sans-serif;letter-spacing:0} [dir=rtl] .goal{line-height:1.25} [dir=rtl] .btn .ar:not(.k){transform:scaleX(-1)}
+  @media (prefers-reduced-motion:reduce){.goal .fill.wave{animation:none}.goal .fill{transition:none}}
   canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
 </style>
 </head>
@@ -71,50 +75,59 @@ var LINKS = {
     <div class="eye"><div class="iris"><div class="pupil"></div><i class="hl"></i><i class="hl2"></i></div><div class="lid top"></div><div class="lid bot"></div></div>
   </div>
   <h1 class="line" id="line"></h1>
-  <div class="ask"><b>Please do these 🥹🙏</b><span>Help me reach my goal</span></div>
+  <h2 class="goal" id="goal"><span class="base"></span><span class="fill" id="fill" aria-hidden="true"></span></h2>
+  <p class="why" id="why" aria-live="polite"></p>
   <div class="btns">
-    <a class="btn main" data-k="appstore" target="_blank" rel="noopener">
-      <span class="ic"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 6.9 1.2 9.2.8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.2.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.7zM14.1 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg></span>
-      <span class="t">Download Habibi Gains<small>Free on the App Store</small></span><span class="ck"></span>
-    </a>
-    <a class="btn" data-k="instagram" target="_blank" rel="noopener">
-      <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21.9 8c-.1-1.6-.4-3-1.6-4.2S17.6 2.2 16 2.1C14.3 2 9.7 2 8 2.1 6.4 2.2 5 2.5 3.8 3.7S2.2 6.4 2.1 8C2 9.7 2 14.3 2.1 16c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.7.1 6.3.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.7.1-6.3 0-8zM19.8 18a3.2 3.2 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.9.4s-4.6.1-5.9-.4A3.2 3.2 0 0 1 4.4 18c-.5-1.3-.4-4.3-.4-5.9s-.1-4.6.4-5.9A3.2 3.2 0 0 1 6.2 4.4c1.3-.5 4.3-.4 5.9-.4s4.6-.1 5.9.4A3.2 3.2 0 0 1 19.8 6.2c.5 1.3.4 4.3.4 5.9s.1 4.6-.4 5.9z"/></svg></span>
-      <span class="t">Follow on Instagram<small>@habibigains.app</small></span><span class="ck"></span>
-    </a>
-    <a class="btn" data-k="tiktok" target="_blank" rel="noopener">
-      <span class="ic"><svg viewBox="0 0 24 24"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2V2h-3.4v13.6a2.9 2.9 0 1 1-2-2.7V9.4a6.3 6.3 0 1 0 5.4 6.2V8.7a8.2 8.2 0 0 0 4.8 1.5V6.8l-1-.1z"/></svg></span>
-      <span class="t">Follow on TikTok<small>@habibigains.app</small></span><span class="ck"></span>
-    </a>
+    <a class="btn main" data-k="appstore" target="_blank" rel="noopener"><span class="t"></span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7H17V15"/></svg></a>
+    <a class="btn" data-k="website" target="_blank" rel="noopener"><span class="t"></span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7H17V15"/></svg></a>
+    <a class="btn" data-k="instagram" target="_blank" rel="noopener"><span class="t"></span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7H17V15"/></svg></a>
+    <a class="btn" data-k="tiktok" target="_blank" rel="noopener"><span class="t"></span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7H17V15"/></svg></a>
   </div>
-  <div class="legend" id="legend">Legend 🫡</div>
-  <div class="foot"><img src="/logo.png" alt="">Habibi Gains</div>
+  <div class="foot">Habibi Gains</div>
 </main>
 <script>
 (function(){
-  var LINES = [
-    "You're bold for scanning a stranger's shirt 😭",
-    "Ok so this shirt was worth it 🙌"
-  ];
+  /* ===== THE WORDS (English, then Arabic for phones set to Arabic) ===== */
+  var AR = /^ar/i.test(navigator.language || ''), ANDROID = /Android/i.test(navigator.userAgent);
+  var W = AR ? {
+    lines: ["جريء، تسوي سكان لتيشيرت واحد ما تعرفه 😭", "يعني التيشيرت طلع يستاهل 🙌"],
+    goal: ["ساعدني", "أوصل", "هدفي"],
+    why: ["سويت تطبيق، وألبسه على ظهري لين الكل يعرفه.", "وحدة خلصت. كمّل، نقدر نوصل.", "نص الطريق. ما توقعت توصل هني.", "باقي وحدة بس 👀", "وصلنا. انت أسطورة 🫡"],
+    appstore: ["حمّل Habibi Gains", ANDROID ? "للآيفون بس حالياً" : "مجاني على App Store"], website: ["شوف الموقع", "habibigains.store"], instagram: ["تابع على Instagram", "@habibigains.app"], tiktok: ["تابع على TikTok", "@habibigains.app"]
+  } : {
+    lines: ["You're bold for scanning a stranger's shirt 😭", "Ok so this shirt was worth it 🙌"],
+    goal: ["HELP ME", "REACH", "MY GOAL"],
+    why: ["I made an app, and I'm wearing it on my back until everyone knows it.", "One down. Keep going, we can make it.", "Halfway. I didn't think you'd get this far.", "Just one left 👀", "We made it. You're a legend 🫡"],
+    appstore: ["Get Habibi Gains", ANDROID ? "iPhone only for now" : "Free on the App Store"], website: ["See the website", "habibigains.store"], instagram: ["Follow on Instagram", "@habibigains.app"], tiktok: ["Follow on TikTok", "@habibigains.app"]
+  };
+  /* ===================================================================== */
+  if (AR) { document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl'; }
   var last = -1; try { last = +localStorage.getItem('hg_s_last'); } catch(e){}
-  var i; do { i = Math.floor(Math.random()*LINES.length); } while (LINES.length > 1 && i === last);
+  var i; do { i = Math.floor(Math.random()*W.lines.length); } while (W.lines.length > 1 && i === last);
   try { localStorage.setItem('hg_s_last', i); } catch(e){}
-  document.getElementById('line').textContent = LINES[i];
+  document.getElementById('line').textContent = W.lines[i];
 
+  var goal = document.getElementById('goal'), fill = document.getElementById('fill'), why = document.getElementById('why');
+  [goal.querySelector('.base'), fill].forEach(function(box){ W.goal.forEach(function(w){ var x = document.createElement('span'); x.textContent = w; box.appendChild(x); }); });
   var done = {}; try { done = JSON.parse(localStorage.getItem('hg_s_done') || '{}'); } catch(e){}
   var btns = document.querySelectorAll('.btn');
+  function count(){ return Object.keys(LINKS).filter(function(k){ return done[k]; }).length; }
+  // the big words always fill the width exactly, whatever the phone or font
+  function fit(){ goal.style.fontSize = '100px'; var w = 0; goal.querySelectorAll('.base span').forEach(function(x){ x.style.display = 'inline-block'; w = Math.max(w, x.offsetWidth); x.style.display = ''; });
+    goal.style.fontSize = Math.min(AR ? 66 : 120, 100 * (goal.clientWidth - 4) / w) + 'px'; }
+  function level(){ fit(); var n = count(); fill.style.setProperty('--h', Math.round(goal.offsetHeight * [.07,.3,.54,.78,1.15][n]) + 'px'); why.textContent = W.why[n]; }
   btns.forEach(function(b){
-    var k = b.getAttribute('data-k');
-    b.href = LINKS[k];
+    var k = b.getAttribute('data-k'), t = b.querySelector('.t'), sm = document.createElement('small');
+    b.href = LINKS[k]; t.textContent = W[k][0]; sm.textContent = '\u2068' + (W[k][1][0] === '@' ? '\u200E' : '') + W[k][1] + '\u2069'; t.appendChild(sm);
     if (done[k]) b.classList.add('done');
     b.addEventListener('click', function(){
-      done[k] = 1; b.classList.add('done');
+      var fresh = !done[k]; done[k] = 1; b.classList.add('done');
       try { localStorage.setItem('hg_s_done', JSON.stringify(done)); } catch(e){}
-      burst(b);
-      if (Object.keys(done).length >= 1) document.getElementById('legend').classList.add('on');
-      if (Object.keys(done).length === 3) setTimeout(function(){ burst(null, 160); }, 250);
+      level(); if (fresh) burst(b, count() === 4 ? 200 : 60);
     });
   });
-  if (Object.keys(done).length) document.getElementById('legend').classList.add('on');
+  fit(); setTimeout(function(){ level(); fill.classList.add('wave'); }, 1100);
+  addEventListener('resize', level); if (document.fonts) document.fonts.ready.then(function(){ fit(); setTimeout(level, 1200); });
 
   /* ---- eyes ---- */
   var E = document.getElementById('eyes'), irises = E.querySelectorAll('.iris'),
@@ -146,7 +159,7 @@ var LINKS = {
   var cv = document.getElementById('fx'), cx = cv.getContext('2d'), P = [], dpr = Math.min(window.devicePixelRatio||1, 2), raf = 0;
   function size(){ cv.width = innerWidth*dpr; cv.height = innerHeight*dpr; cx.setTransform(dpr,0,0,dpr,0,0); }
   size(); addEventListener('resize', size);
-  var COLS = ['#E31B23','#F5F5F2','#D6B46A','#4ADE80','#3DDCFF'];
+  var COLS = ['#FF5A1F','#FFFFFF','#FF8A4C','#FFC9A8','#4A4A52'];
   function burst(el, n){
     var r = el ? el.getBoundingClientRect() : {left:innerWidth/2, top:innerHeight*.35, width:0, height:0};
     var x = r.left + r.width/2, y = r.top + r.height/2; n = n || 70;
