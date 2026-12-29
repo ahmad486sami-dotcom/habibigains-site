@@ -18,9 +18,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   /* Private owner page. Every save goes through the server's owner-only check (sa_set_config etc.), so this page alone can't change anything. */
-  :root{--bg:#09090B;--card:#16161B;--card2:#202027;--hair:rgba(255,255,255,.08);--text:#F5F5F2;--muted:#9A9AA6;--faint:#5C5C68;--accent:#00C2FF;--on:#04121A;--good:#3DDC97;--bad:#FF4D6D;--gold:#FFC21A}
+  :root{--bg:#09090B;--card:#16161B;--card2:#202027;--hair:rgba(255,255,255,.08);--text:#F5F5F2;--muted:#9A9AA6;--faint:#8B8B97;--accent:#00C2FF;--on:#04121A;--good:#3DDC97;--bad:#FF4D6D;--gold:#FFC21A}
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  html,body{overflow-x:clip}
+  body:before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--bg);z-index:6}
   body{padding:max(16px,env(safe-area-inset-top)) 16px 120px}
   h1,h2,h3,.big{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:800;letter-spacing:-.02em}
   h1{font-size:30px;line-height:1.05}
@@ -37,7 +39,7 @@
   .btn{background:var(--accent);color:var(--on);font-weight:700;border-radius:16px;padding:12px 18px;box-shadow:0 4px 0 rgba(0,0,0,.45);transition:transform .12s cubic-bezier(.22,1,.36,1),box-shadow .12s}
   .btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.45)}
   .btn.ghost{background:var(--card2);color:var(--text)} .btn.danger{background:var(--bad);color:#fff} .btn.sm{padding:8px 12px;border-radius:12px;font-size:14px}
-  .tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none;position:sticky;top:0;background:linear-gradient(var(--bg) 80%,transparent);z-index:5}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none;position:sticky;top:env(safe-area-inset-top);background:linear-gradient(var(--bg) 80%,transparent);z-index:5}
   .tabs::-webkit-scrollbar{display:none}
   .tab{white-space:nowrap;background:var(--card);color:var(--text);border:1px solid var(--hair);border-radius:999px;padding:10px 16px;font-weight:600}
   .tab.on{background:var(--accent);color:var(--on);border-color:var(--accent);box-shadow:0 4px 0 rgba(0,0,0,.45)}
@@ -57,6 +59,11 @@
   .hero p{opacity:.85;margin-top:6px}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   @media (max-width:520px){.grid2{grid-template-columns:1fr}}
+  .bars{display:flex;align-items:flex-end;gap:4px;margin-top:12px}
+  .bar{flex:1 1 0;min-width:0;height:132px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;background:none;color:var(--text);padding:0}
+  .bar b{font-size:13px} .bar i{display:block;width:100%;border-radius:7px;background:#3A3A45} .bar span{font-size:12px;color:var(--faint)}
+  .bar.on i{background:var(--accent)} .bar.on span{color:var(--text);font-weight:700}
+  .grow{min-width:0;flex:1} .grow strong,.grow div{overflow-wrap:anywhere}
   .fade{animation:fade .35s cubic-bezier(.22,1,.36,1)} @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -158,39 +165,58 @@
     ({ stats: statsTab, text: textTab, look: lookTab, today: todayTab, banner: bannerTab, news: newsTab, switches: switchesTab, push: pushTab })[current](body);
   }
 
-  // Users: joiners per day + active/inactive (owner_stats is owner-only on the server; test/review accounts left out).
+  // Users: who used the app each day, joiners per day, and everyone with their last day (owner-only on the server; test/review accounts left out).
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  function ago(day, today) { return Math.round((new Date(today + 'T12:00:00') - new Date(day + 'T12:00:00')) / 864e5); }
+  function dayName(day, today) { var n = ago(day, today), d = new Date(day + 'T12:00:00'); return n === 0 ? 'Today' : n === 1 ? 'Yesterday' : WD[d.getDay()] + ' ' + d.getDate() + ' ' + MON[d.getMonth()]; }
+  function dayBars(rows, picked, onPick) {
+    var max = Math.max(1, ...rows.map(function (x) { return x.n; }));
+    return h('div', { class: 'bars' }, rows.map(function (x) {
+      var kids = [h('b', { style: x.n ? '' : 'color:var(--faint)', text: String(x.n) }), h('i', { style: 'height:' + Math.max(4, Math.round(x.n / max * 86)) + 'px' }), h('span', { text: String(+x.day.slice(8)) })];
+      var a = { class: 'bar' + (x.day === picked ? ' on' : '') };
+      if (onPick) { a.onclick = function () { onPick(x.day); }; a['aria-label'] = x.day + ': ' + x.n; }
+      return h(onPick ? 'button' : 'div', a, kids);
+    }));
+  }
+  function person(u, sub, label, col, bg) {
+    return h('div', { class: 'row between' }, [h('div', { class: 'grow' }, [h('strong', { text: u.name }), h('div', { class: 'small faint', text: (u.username ? '@' + u.username + ' · ' : '') + sub })]),
+      h('span', { class: 'badge', style: 'font-size:12px;white-space:nowrap;background:' + bg + ';color:' + col, text: label })]);
+  }
+  var GOOD = 'rgba(61,220,151,.16)', BAD = 'rgba(255,77,109,.14)', GREY = 'rgba(255,255,255,.08)';
   async function statsTab(root) {
     root.appendChild(h('p', { class: 'muted', text: 'Loading…' }));
-    var r = await SB.rpc('owner_stats', { days: 14 });
+    var both = await Promise.all([SB.rpc('owner_stats', { days: 14 }), SB.rpc('owner_active_days', { days: 14 })]), r = both[0];
     if (r.error) { root.replaceChildren(h('div', { class: 'card' }, [h('p', { class: 'muted', text: 'Only the owner can see this.' })])); return; }
-    var d = r.data, filter = 'all';
-    var max = Math.max(1, ...d.per_day.map(function (x) { return x.n; }));
-    var bars = h('div', { style: 'display:flex;align-items:flex-end;gap:6px;height:120px;margin-top:12px' }, d.per_day.map(function (x) {
-      var dt = new Date(x.day + 'T00:00:00');
-      return h('div', { style: 'flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end' }, [
-        h('div', { class: 'small', style: 'font-weight:700;color:' + (x.n ? 'var(--text)' : 'var(--faint)'), text: String(x.n) }),
-        h('div', { style: 'width:100%;border-radius:8px;background:' + (x.day === d.today ? 'var(--accent)' : 'var(--card2)') + ';height:' + Math.max(4, Math.round(x.n / max * 80)) + 'px' }),
-        h('div', { class: 'faint', style: 'font-size:10px', text: dt.getDate() + '/' + (dt.getMonth() + 1) })]);
-    }));
+    var d = r.data, act = both[1].error ? null : both[1].data, filter = 'all', picked = d.today;
     function stat(label, n, f, col) {
       return h('div', { class: 'card', style: 'margin:0;cursor:pointer;' + (filter === f ? 'border-color:var(--accent)' : ''), onclick: function () { filter = f; draw(); } }, [
         h('div', { class: 'small muted', text: label }), h('div', { class: 'big', style: 'font-size:34px;color:' + col, text: String(n) })]);
     }
-    var top = h('div'), list = h('div', { class: 'list' });
+    var top = h('div'), list = h('div', { class: 'list' }), daily = h('div', { class: 'card' });
+    function drawDay() {
+      if (!act) { daily.replaceChildren(h('h2', { text: 'Active by day' }), h('p', { class: 'muted small', text: 'Could not load this part. Tap Refresh.' })); return; }
+      var x = act.find(function (y) { return y.day === picked; }) || act[act.length - 1];
+      daily.replaceChildren(h('h2', { text: 'Active by day' }), h('p', { class: 'small muted', text: 'Tap a day to see who.' }),
+        dayBars(act, x.day, function (day) { picked = day; drawDay(); }),
+        h('div', { class: 'row between', style: 'margin-top:18px' }, [h('strong', { text: dayName(x.day, d.today) }), h('span', { class: 'muted', text: x.n === 1 ? '1 person' : x.n + ' people' })]),
+        h('div', { class: 'list' }, x.users.length ? x.users.map(function (u) {
+          return person(u, (u.at ? 'last seen ' + u.at : 'that day') + (u.new ? ' · joined that day' : ''), u.logged ? 'Logged' : 'Opened', u.logged ? 'var(--good)' : 'var(--text)', u.logged ? GOOD : GREY);
+        }) : [h('p', { class: 'muted small', text: 'Nobody opened the app.' })]));
+    }
     function draw() {
       top.replaceChildren(h('div', { class: 'grid2', style: 'grid-template-columns:1fr 1fr' }, [
         stat('New today', d.joined_today, 'today', 'var(--accent)'), stat('Total users', d.total, 'all', 'var(--text)'),
         stat('Active (7 days)', d.active, 'active', 'var(--good)'), stat('Inactive', d.inactive, 'inactive', 'var(--bad)')]));
       var rows = d.users.filter(function (u) { return filter === 'all' || (filter === 'active' && u.active) || (filter === 'inactive' && !u.active) || (filter === 'today' && u.new_today); });
       list.replaceChildren.apply(list, rows.length ? rows.map(function (u) {
-        return h('div', { class: 'row between' }, [h('div', {}, [h('strong', { text: u.name }), h('div', { class: 'small faint', text: (u.username ? '@' + u.username + ' · ' : '') + 'joined ' + u.joined })]),
-          h('span', { class: 'badge', style: u.active ? 'background:rgba(61,220,151,.16);color:var(--good)' : 'background:rgba(255,77,109,.14);color:var(--bad)', text: u.active ? 'Active' : (u.last_active ? 'Last ' + u.last_active.slice(5).split('-').reverse().join('/') : 'Never') })]);
+        var n = u.last_active ? ago(u.last_active, d.today) : null;
+        return person(u, 'joined ' + u.joined, n == null ? 'Never' : n <= 0 ? 'Today' : n === 1 ? 'Yesterday' : n < 7 ? n + ' days ago' : +u.last_active.slice(8) + ' ' + MON[+u.last_active.slice(5, 7) - 1], u.active ? 'var(--good)' : 'var(--bad)', u.active ? GOOD : BAD);
       }) : [h('p', { class: 'muted small', text: 'Nobody here.' })]);
     }
-    draw();
-    root.replaceChildren(top, h('div', { class: 'card' }, [h('h2', { text: 'New joiners, last 14 days' }), bars]),
-      h('div', { class: 'card' }, [h('div', { class: 'row between' }, [h('h2', { text: 'People' }), h('button', { class: 'btn ghost sm', text: 'Refresh', onclick: function () { shell(); } })]), list]),
-      h('p', { class: 'small faint', text: 'Active = used the app in the last 7 days (Dubai time). Test and review accounts are left out.' }));
+    draw(); drawDay();
+    root.replaceChildren(top, daily, h('div', { class: 'card' }, [h('h2', { text: 'New joiners, last 14 days' }), dayBars(d.per_day, d.today)]),
+      h('div', { class: 'card' }, [h('div', { class: 'row between' }, [h('h2', { text: 'People' }), h('button', { class: 'btn ghost sm', text: 'Refresh', onclick: function () { shell(); } })]), h('p', { class: 'small muted', text: 'The label is the last day they used the app.' }), list]),
+      h('p', { class: 'small faint', text: 'Logged = added food, water, weight or training. Opened = only opened the app. Dubai time. Test and review accounts are left out.' }));
   }
 
   // App text: every line from the app's text file, with its default; an override goes live on every phone.
