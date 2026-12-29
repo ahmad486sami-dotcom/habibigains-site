@@ -29,7 +29,8 @@ function start() {
   const eyeM = phys({ map: iris, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 0.75 }), lidM = phys({ color: 0x2b2b31, roughness: 0.6, clearcoat: 0.35, clearcoatRoughness: 0.4, side: DoubleSide });
   const ball = new SphereGeometry(1, 64, 48), cap = new SphereGeometry(1.05, 48, 20, 0, Math.PI * 2, 0, Math.PI / 2);
   const eyes = [0, 1].map(() => { const g = new Group(), b = add(g, ball, eyeM), t = add(g, cap, lidM), d = add(g, cap, lidM); d.scale.y = -1; const dn = new Group(); g.remove(d); dn.add(d); g.add(dn); scene.add(g); return { g, b, t, dn }; });
-  const lt = spring(0, 900, 46), lb = spring(0, 900, 46), wide = spring(1, 260, 12);
+  eyes.forEach((e) => { e.t.rotation.order = e.dn.rotation.order = 'ZXY'; e.lt = spring(0, 700, 42); e.lb = spring(0, 700, 42); e.x = e.y = 0; });
+  const tilt = spring(0, 160, 18), wide = spring(1, 260, 12);
 
   // ── the big words, filling with orange from the bottom ──
   const fill = { h: { value: -1e5 }, t: { value: 0 } }, wordM = phys({ color: 0xffffff, roughness: 0.38, clearcoat: 0.55, clearcoatRoughness: 0.08, specularIntensity: 0.5, envMapIntensity: 1.1 });
@@ -104,28 +105,35 @@ function start() {
   const lvl = spring(0, 26, 6);
   function goalLevel(n) { const g = L.goal, b = g.y - g.h / 2 - 8; return b + (g.h + 26) * [0.07, 0.42, 0.76, 1.12][n]; }
 
-  let px = 0, py = 0, last = 0, t = 0, n0 = -1;
+  let taps = 0, px = 0, py = 0, last = 0, t = 0, n0 = -1;
   addEventListener('pointermove', (e) => { px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1; }, { passive: true });
   addEventListener('touchmove', (e) => { px = e.touches[0].clientX / innerWidth * 2 - 1; }, { passive: true });
   function tick(d) {
     t += d; const n = S.count();
     // eyes
-    const c = S.cur, [a, b] = S.lids(); lt.to = a; lb.to = b; lt.step(d); lb.step(d); wide.to = S.wide() ? 1.1 : 1; wide.step(d);
-    eyes.forEach((e, i) => { const p = L.eyes[i]; e.g.position.set(p.x, p.y, 0); e.g.scale.set(p.w / 2 * wide.x, p.h / 2 * wide.x, 34); e.b.rotation.set(c.y * 0.52, c.x * 0.52, 0); e.t.rotation.x = -Math.PI / 2 + lt.x * 1.62; e.dn.rotation.x = Math.PI / 2 - lb.x * 1.62; e.t.visible = lt.x > 0.02; e.dn.visible = lb.x > 0.02; });
+    const [a, b] = S.blink ? [1, 1] : S.lids(), ek = 1 - Math.exp(-d * 17); tilt.to = S.tilt; tilt.step(d); wide.to = S.wide() ? 1.13 : 1; wide.step(d);
+    eyes.forEach((e, i) => {
+      const p = L.eyes[i], g = S.look[i], z = (i ? -1 : 1) * tilt.x; e.x += (g.x - e.x) * ek; e.y += (g.y - e.y) * ek; e.lt.to = Math.max(a, S.shut[i]); e.lb.to = Math.max(b, S.shut[i] * 0.95); const T = e.lt.step(d), U = e.lb.step(d), sq = 1 - S.shut[i] * 0.05;
+      e.g.position.set(p.x + e.x * 3, p.y - e.y * 3, 0); e.g.scale.set(p.w / 2 * wide.x, p.h / 2 * wide.x * sq, 34); e.b.rotation.set(e.y * 0.56, e.x * 0.6, 0);
+      e.t.rotation.set(-Math.PI / 2 + T * 1.62, 0, z); e.dn.rotation.set(Math.PI / 2 - U * 1.62, 0, -z * 0.35); e.t.visible = T > 0.02; e.dn.visible = U > 0.02;
+    });
     // words
     yaw.to = px * 0.22; pitch.to = py * 0.1; yaw.step(d); pitch.step(d);
-    words.forEach((w) => { if (t > w.at) w.s.to = 1; const s = w.s.step(d); w.m.visible = s > 0.02; w.m.scale.setScalar(L.fs * Math.max(0.01, s)); w.m.position.set(w.x, w.y - (1 - s) * 60, 0); w.m.rotation.set((1 - s) * -1.5 - 0.2 + pitch.x * 0.5, -0.13 + yaw.x + (still ? 0 : Math.sin(t * 0.9 + w.x * 0.012) * 0.09), 0); });
+    let F = null; if (S.finger) { const q = cv.getBoundingClientRect(); F = [S.finger.x - q.left - W / 2, H / 2 - (S.finger.y - q.top)]; } // letters press in under the finger
+    words.forEach((w) => { if (t > w.at) w.s.to = 1; const s = w.s.step(d); const dx = F ? (F[0] - w.x) / (S.ar ? 90 : 46) : 9, dy = F ? (F[1] - w.y) / (S.ar ? 60 : 46) : 9; w.k ||= spring(0, 260, 11); w.k.to = Math.exp(-dx * dx - dy * dy); const k = still ? 0 : w.k.step(d); if (F) { w.dx = Math.max(-1, Math.min(1, dx)); w.dy = Math.max(-1, Math.min(1, dy)); } w.m.visible = s > 0.02; w.m.scale.setScalar(L.fs * Math.max(0.01, s) * (1 - k * 0.17)); w.m.position.set(w.x, w.y - (1 - s) * 60 - k * 4, 0); w.m.rotation.set((1 - s) * -1.5 - 0.2 + pitch.x * 0.5 - k * (w.dy || 0) * 0.5, -0.13 + yaw.x + k * (w.dx || 0) * 0.6 + (still ? 0 : Math.sin(t * 0.9 + w.x * 0.012) * 0.09), 0); });
     if (n !== n0) { if (n0 < 0) lvl.x = still ? goalLevel(n) : L.goal.y - L.goal.h / 2 - 40; lvl.to = goalLevel(n); if (n === S.total) lift.v += n0 < 0 ? 0 : 5; n0 = n; }
     lvl.to = goalLevel(n); fill.h.value = still ? lvl.to : lvl.step(d); fill.t.value = still ? 0 : t;
     // plates fly on, one per switch, and shake the bar when they land
     S.order.forEach((k, i) => { const p = plates[i], on = !!S.done[k]; if (on !== p.on) { p.on = on; p.s.to = on ? 1 : 0; if (n0 >= 0 && t < 0.2) p.s.x = on ? 1 : 0; p.hit = false; } const s = still ? p.s.to : p.s.step(d); p.g.visible = s > 0.01; const sd = Math.sign(p.x); p.g.position.set(p.x + sd * (1 - s) * 260, (1 - Math.min(1, s)) * 50, (1 - Math.min(1, s)) * 120); p.g.rotation.x = (1 - s) * 7; if (on && !p.hit && s > 0.97) { p.hit = true; if (t > 0.6) hit.v += sd * 1.5; } });
-    lift.to = n === S.total ? 1 : 0; const lf = still ? lift.to : lift.step(d), ht = hit.step(d), B = L.bar;
-    bar.position.set(B.x, B.y + lf * 12 + (still ? 0 : Math.sin(t * 1.3) * 3), 0); bar.scale.setScalar(Math.min(1.12, W / 393) * 1.04); bar.rotation.set(0.16 + pitch.x * 0.8 - lf * 0.05, -0.5 + yaw.x * 1.5 + (still ? 0 : Math.sin(t * 0.55) * 0.12), 0.05 + ht * 0.1);
+    lift.to = n === S.total ? 1 : 0; const Q = S.bar; if (Q.tap !== taps) { taps = Q.tap; lift.v += 9; hit.v += Math.random() < 0.5 ? 2.2 : -2.2; } if (!Q.held) { if (Math.abs(Q.v) > 5) { Q.v *= Math.exp(-d * 1.5); Q.turn += Q.v * d; } else { const e = Math.round(Q.turn / 6.2832) * 6.2832; Q.v += ((e - Q.turn) * 30 - Q.v * 7) * d; Q.turn += Q.v * d; } } const lf = still ? lift.to : lift.step(d), ht = hit.step(d), B = L.bar;
+    bar.position.set(B.x, B.y + lf * 12 + (still ? 0 : Math.sin(t * 1.3) * 3), 0); bar.scale.setScalar(Math.min(1.12, W / 393) * 1.04); bar.rotation.set(0.16 + pitch.x * 0.8 - lf * 0.05, -0.5 + Q.turn + yaw.x * 1.5 + (still ? 0 : Math.sin(t * 0.55) * 0.12), 0.05 + ht * 0.1);
     // switches
     sw.forEach((o) => {
-      const on = !!S.done[o.k], pr = S.press === o.k; o.press.to = pr ? 1 : 0; const nudge = o.main && !on && !still ? Math.max(0, Math.sin(t * 1.6 - 1)) ** 14 * 0.09 : 0; o.x.to = on ? 1 : pr ? 0.16 : nudge; const xx = still ? o.x.to : o.x.step(d), x = xx > 1 ? 1 + (xx - 1) * 0.12 : xx < 0 ? xx * 0.12 : xx, q = o.press.step(d), st = Math.min(0.24, Math.abs(o.x.v) * 0.035), dir = S.ar ? -1 : 1;
+      const on = !!S.done[o.k], pr = S.press === o.k; o.press.to = pr ? 1 : 0; const nudge = o.main && !on && !still && !S.touched && t < 9 ? Math.max(0, Math.sin(t * 1.6 - 1)) ** 14 * 0.09 : 0; o.x.to = on ? 1 : pr ? 0.04 : nudge; const held = S.drag && S.drag.k === o.k; if (held) { o.x.x = S.drag.x; o.x.v = 0; } const xx = held ? S.drag.x : still ? o.x.to : o.x.step(d), x = xx > 1 ? 1 + (xx - 1) * 0.12 : xx < 0 ? xx * 0.12 : xx, q = o.press.step(d), st = Math.min(0.24, Math.abs(o.x.v) * 0.035), dir = S.ar ? -1 : 1;
       o.g.position.set(o.p.x, o.p.y - q * 1.5, 0); o.g.rotation.set(-0.06 + pitch.x * 0.6, yaw.x * 0.5, 0); o.kn.position.x = dir * (x - 0.5) * o.travel; o.kn.position.z = 4 - q * 5; o.kn.rotation.z = -dir * x * Math.PI * 2; o.kn.scale.set(1, 1, 1); o.g.scale.set(1, 1 - q * 0.02, 1);
       const cs = Math.cos(o.kn.rotation.z), k = 1 + st; if (st > 0.004) { o.kn.scale.set(1 + (k - 1) * cs * cs, 1 + (k - 1) * (1 - cs * cs), 1); }
+      // the label steps aside while the knob rolls over it
+      if (o.main) { const l = o.label ||= document.querySelector('.btn.main .t'), a = Math.max(0, Math.min(1, x < 0.5 ? 1 - (x - 0.08) / 0.14 : (x - 0.82) / 0.16)); if (a !== o.la) { o.la = a; l.style.opacity = a; } const m = x < 0.5 ? 0 : -68 * dir; if (m !== o.lm) { o.lm = m; l.style.transform = `translateX(${m}px)`; } }
       if (!o.main) { const e = Math.max(0, Math.min(1, x)); o.floorM.color.setRGB(0.004 + e * 0.77, 0.004 + e * 0.07, 0.004 + e * 0.004); o.floorM.emissiveIntensity = e * 0.12; }
     });
   }

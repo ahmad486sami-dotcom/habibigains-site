@@ -54,10 +54,10 @@ var LINKS = {
   .wrap>*:not(#gl):not(#lang){position:relative;z-index:1}
   #lang{position:absolute;top:-10px;inset-inline-end:-4px;z-index:3;min-width:44px;height:44px;padding:0 14px;border:0;border-radius:22px;background:#1C1C21;color:#fff;font:600 15px Inter,Alexandria,sans-serif;cursor:pointer;touch-action:manipulation} #lang:active{background:#2B2B31} #lang:focus-visible{outline:3px solid #fff;outline-offset:2px}
   body{transition:opacity .2s} body.bye{opacity:0}
-  .gl .eyes{visibility:hidden} .gl .goal{color:transparent;-webkit-text-fill-color:transparent} .gl .goal .fill{visibility:hidden}
+  .gl .eyes{filter:none} .gl .eyes *{visibility:hidden} .eyes{touch-action:none} #bar3d{touch-action:pan-y} .line{transition:opacity .16s;min-height:1.12em} .line.talk{white-space:nowrap;color:var(--or)} .gl .goal{color:transparent;-webkit-text-fill-color:transparent} .gl .goal .fill{visibility:hidden}
   #bar3d{width:100%;height:0} .gl #bar3d{height:min(50vw,210px)}
   .btns{width:100%;margin-top:22px}
-  .btn{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:84px;color:var(--text);text-decoration:none;text-align:start;font-weight:700;font-size:20px;opacity:0;transform:translateY(14px);animation:in .55s cubic-bezier(.2,.8,.2,1) forwards;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .btn{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:84px;color:var(--text);text-decoration:none;text-align:start;font-weight:700;font-size:20px;opacity:0;transform:translateY(14px);animation:in .55s cubic-bezier(.2,.8,.2,1) forwards;touch-action:pan-y;-webkit-user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   .btn:nth-child(1){animation-delay:.9s}.btn:nth-child(2){animation-delay:1s}.btn:nth-child(3){animation-delay:1.08s}.btn:nth-child(4){animation-delay:1.16s}
   .btn .t{flex:1;min-width:0;line-height:1.2} .btn small{display:block;font-weight:500;font-size:15px;color:var(--muted);margin-top:3px}
   .sw{position:relative;flex:none;width:112px;height:60px;border-radius:30px;background:#17171A;box-shadow:inset 0 0 0 5px #26262B} .sw i{position:absolute;left:7px;top:7px;width:46px;height:46px;border-radius:50%;background:#F7F6F3;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
@@ -65,7 +65,7 @@ var LINKS = {
   .btn.main{position:relative;min-height:92px;margin-bottom:14px;color:#0A0A0C;font-size:22px;font-weight:800} .btn.main .sw{position:absolute;inset:0;width:auto;height:auto;border-radius:46px;background:var(--or);box-shadow:inset 0 0 0 7px #26262B} .btn.main .sw i{left:10px;top:10px;width:72px;height:72px} .btn.main.done .sw i{transform:translateX(calc(min(100vw - 40px,420px) - 92px))}
   .btn.main .t{position:relative;z-index:1;padding-inline:98px 26px;transition:translate .5s cubic-bezier(.3,1.3,.5,1)} .btn.main.done .t{translate:-68px 0} .btn.main small{color:#0A0A0C;font-weight:600}
   .gl .btn .sw{background:none;box-shadow:none} .gl .sw i{display:none}
-  [dir=rtl] .sw i{left:auto;right:7px} [dir=rtl] .btn.main .sw i{right:10px} [dir=rtl] .btn.done .sw i{transform:translateX(-52px)} [dir=rtl] .btn.main.done .sw i{transform:translateX(calc(92px - min(100vw - 40px,420px)))} [dir=rtl] .btn.main.done .t{translate:68px 0}
+  [dir=rtl] .sw i{left:auto;right:7px} [dir=rtl] .btn.main .sw i{right:10px} [dir=rtl] .btn.done .sw i{transform:translateX(-52px)} [dir=rtl] .btn.main.done .sw i{transform:translateX(calc(92px - min(100vw - 40px,420px)))} [dir=rtl] .btn.main.done .t{translate:68px 0} .gl .btn.main .t{translate:none!important;transition:none}
   .btn:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:30px}
   @media(max-width:360px){.btn{font-size:17px;gap:10px}.btn small{font-size:14px}.btn.main{font-size:18px}.btn.main .t{padding-inline:92px 14px}.why{font-size:16px}}
   .foot{margin-top:auto;padding-top:26px;color:#8D8D97;font-size:14px}
@@ -94,7 +94,7 @@ var LINKS = {
   </div>
   <div class="foot">Habibi Gains</div>
 </main>
-<script src="/s/3d.js?v=26c8c40b" defer></script>
+<script src="/s/3d.js?v=c0cebc9c" defer></script>
 <script>
 (function(){
   /* ===== THE WORDS (English, then Arabic for phones set to Arabic) ===== */
@@ -104,13 +104,15 @@ var LINKS = {
   var W = AR ? {
     lines: ["تسوي سكان لناس ما تعرفهم", "جذي تبدأ السالفة"],
     goals: [["هاه", "شفتك"], ["فضولي", "ها؟"]],
-    why: ["دامك هني، حمّل البار. ٣ ضغطات ويمتلي.", "أول وزن ركب. كمّل.", "باقي وحدة. لا توقف الحين 👀", "البار كامل. انت أقوى مما توقعت 🫡"],
-    appstore: ["حمّل التطبيق", ANDROID ? "للآيفون بس حالياً" : "مجاني على App Store"], instagram: ["تابع Instagram حقي", "@habibigains.app"], tiktok: ["تابع TikTok حقي", "@habibigains.app"]
+    why: ["خذ راحتك. العب شوي، واسحب اللي يعيبك.", "حلو، مشكور.", "ما قصرت.", "البار كامل. مشكور 🫡"],
+    appstore: ["شوف التطبيق", ANDROID ? "للآيفون بس حالياً" : "مجاني على App Store"], instagram: ["Instagram", "@habibigains.app"], tiktok: ["TikTok", "@habibigains.app"]
+    , say: { poke: ["آي", "هذي عيني", "خلاص عاد 😂"], pet: "أوكي هذي حلوة", sleep: "zzz", woke: "ما كنت نايم", back: "عادي، خذ راحتك", go: "كفو", dizzy: "دوّختني", again: "هلا من جديد" }
   } : {
+    say: { poke: ["ow", "that's my eye", "okay, rude 😂"], pet: "okay, that's nice", sleep: "zzz", woke: "I wasn't sleeping", back: "all good, no rush", go: "legend", dizzy: "I'm dizzy now", again: "oh, you're back" },
     lines: ["scanning random people", "that's how it starts"],
     goals: [["OH I", "SEE YOU"], ["CURIOUS", "HUH"]],
-    why: ["Since you're here, load the bar. Three taps and it's full.", "First plate's on. Keep going.", "One more. Don't quit now 👀", "Full bar. You're stronger than you look 🫡"],
-    appstore: ["Download the app", ANDROID ? "iPhone only for now" : "Free on the App Store"], instagram: ["Follow my Instagram", "@habibigains.app"], tiktok: ["Follow my TikTok", "@habibigains.app"]
+    why: ["No pressure. Poke around, and swipe anything that looks interesting.", "Nice one, thank you.", "Okay, you're too kind.", "That's a full bar. Thank you 🫡"],
+    appstore: ["See the app", ANDROID ? "iPhone only for now" : "Free on the App Store"], instagram: ["Instagram", "@habibigains.app"], tiktok: ["TikTok", "@habibigains.app"]
   };
   /* ===================================================================== */
   var LB = document.getElementById('lang'); LB.textContent = AR ? 'English' : 'عربي'; LB.lang = AR ? 'en' : 'ar';
@@ -127,7 +129,7 @@ var LINKS = {
   var VID = null; try { VID = localStorage.getItem('hg_s_id'); if (!VID) { VID = crypto.randomUUID(); localStorage.setItem('hg_s_id', VID); } } catch(e){ try { VID = crypto.randomUUID(); } catch(x){} }
   function hit(what){
     if (ME || !VID) return;
-    try { fetch('https://ekeybuzzxyzyuwczqnrz.supabase.co/rest/v1/rpc/shirt_hit', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', apikey: 'sb_publishable_EXuzbg-O8Gc6yGmFSwG73Q_1IKL3HUi' },
+    try { fetch('https://ekeybuzzxyzyuwczqnrz.supabase.co/rest/v1/rpc/shirt_hit', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: 'sb_publishable_EXuzbg-O8Gc6yGmFSwG73Q_1IKL3HUi' },
       body: JSON.stringify({ p_visitor: VID, p_what: what, p_phone: ANDROID ? 'android' : /iPhone|iPad|iPod/.test(navigator.userAgent) ? 'iphone' : 'other' }) }).catch(function(){}); } catch(e){}
   }
   hit('open');
@@ -148,45 +150,75 @@ var LINKS = {
     var k = b.getAttribute('data-k'), t = b.querySelector('.t'), sm = document.createElement('small');
     b.href = LINKS[k]; t.textContent = W[k][0]; sm.textContent = '\u2068' + (W[k][1][0] === '@' ? '\u200E' : '') + W[k][1] + '\u2069'; t.appendChild(sm);
     if (done[k]) b.classList.add('done');
-    ['pointerdown','pointerup','pointercancel','pointerleave'].forEach(function(e){ b.addEventListener(e, function(){ S.press = e === 'pointerdown' ? k : null; }); });
-    b.addEventListener('click', function(e){
-      hit(k); var fresh = !done[k]; done[k] = 1; b.classList.add('done');
+    var sw = b.querySelector('.sw'), kn = sw.querySelector('i'), P0 = null, eat = 0;
+    b.draggable = false; b.addEventListener('dragstart', function(e){ e.preventDefault(); });
+    // where the knob is while a finger holds it: 0 = start, 1 = end
+    function hold(x){ S.drag = x === null ? null : { k: k, x: x }; kn.style.transition = x === null ? '' : 'none';
+      kn.style.transform = x === null ? '' : 'translateX(' + (AR ? -1 : 1) * x * way() + 'px)'; }
+    function way(){ return Math.max(40, sw.offsetWidth - (k === 'appstore' ? 92 : 58)); }
+    function go(){ hit(k); S.react('go'); var fresh = !done[k]; done[k] = 1; b.classList.add('done');
       try { localStorage.setItem('hg_s_done', JSON.stringify(done)); } catch(x){}
       level(); if (fresh && navigator.vibrate) navigator.vibrate(15); if (fresh && count() === 3) burst(null, 180);
-      // the switch gets half a second to roll across, then the link opens
-      if (fresh && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); setTimeout(function(){ location.href = LINKS[k]; }, 620); }
-    });
+      setTimeout(function(){ location.href = LINKS[k]; }, fresh ? 620 : 200); } // the knob rolls all the way across, then the link opens
+    b.addEventListener('pointerdown', function(e){ if (e.button) return; S.press = k; P0 = { x: e.clientX, y: e.clientY, on: false, from: done[k] ? 1 : 0, v: 0, lx: e.clientX, lt: e.timeStamp }; });
+    b.addEventListener('pointermove', function(e){ if (!P0) return; var s = AR ? -1 : 1, dx = (e.clientX - P0.x) * s;
+      if (!P0.on) { if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(e.clientY - P0.y)) return; P0.on = true; try { b.setPointerCapture(e.pointerId); } catch(x){} }
+      var dt = e.timeStamp - P0.lt; if (dt > 0) { P0.v = P0.v * .4 + .6 * (e.clientX - P0.lx) * s / dt; P0.lx = e.clientX; P0.lt = e.timeStamp; }
+      P0.dx = dx; S.react('hold', Math.max(0, Math.min(1, P0.from + dx / way()))); hold(Math.max(0, Math.min(1, P0.from + dx / way()))); });
+    b.addEventListener('pointerup', function(e){ var p = P0; P0 = null; S.press = null; if (!p || !p.on) return; eat = Date.now();
+      var x = S.drag.x, flick = e.timeStamp - p.lt < 80 && p.v > .35; hold(null); if (p.from ? Math.abs(p.dx) > 25 : x > .4 || flick) go(); else S.react('back'); });
+    b.addEventListener('pointercancel', function(){ P0 = null; S.press = null; hold(null); if (S.react) feel('calm'); });
+    b.addEventListener('pointerleave', function(){ if (P0 && P0.on) return; P0 = null; S.press = null; });
+    b.addEventListener('click', function(e){ if (e.metaKey || e.ctrlKey || e.shiftKey) { hit(k); return; } e.preventDefault(); if (Date.now() - eat > 400) go(); });
   });
   fit(); setTimeout(function(){ level(); fill.classList.add('wave'); }, 1100);
   addEventListener('resize', level); if (document.fonts) document.fonts.ready.then(function(){ fit(); setTimeout(level, 1200); });
 
-  /* ---- eyes ---- */
-  var E = document.getElementById('eyes'), irises = E.querySelectorAll('.iris'),
-      tops = E.querySelectorAll('.lid.top'), bots = E.querySelectorAll('.lid.bot');
-  var cur = {x:0,y:0}, tgt = {x:0,y:0}, lidT = 0, lidB = 0, free = false;
-  function look(x,y){ tgt.x = x; tgt.y = y; }
-  S.cur = cur; S.lids = function(){ return [lidT, lidB]; }; S.wide = function(){ return E.classList.contains('wide'); };
-  function lids(t,b){ lidT = t; lidB = b; tops.forEach(function(l){ l.style.transform = 'translateY(' + (-102 + t*100) + '%)'; });
-    bots.forEach(function(l){ l.style.transform = 'translateY(' + (102 - b*100) + '%)'; }); }
-  function blink(){ var t = lidT, b = lidB; lids(1,1); setTimeout(function(){ lids(t,b); }, 120); }
-  (function loop(){ cur.x += (tgt.x-cur.x)*.16; cur.y += (tgt.y-cur.y)*.16;
-    irises.forEach(function(ir){ ir.style.transform = 'translate(' + (cur.x*16).toFixed(2) + 'px,' + (cur.y*22).toFixed(2) + 'px)'; });
-    requestAnimationFrame(loop); })();
-  var seq = [
-    [300, function(){ lids(.42,.12); look(-1,.1); }],   // suspicious side-eye left
-    [900, function(){ look(1,.1); }],                    // ...right
-    [800, function(){ look(-1,.15); }],
-    [650, function(){ lids(0,0); look(0,0); E.classList.add('wide'); blink(); }], // locks onto you
-    [900, function(){ E.classList.remove('wide'); free = true; }]
-  ];
-  (function run(i,t){ if (i>=seq.length) return; setTimeout(function(){ seq[i][1](); run(i+1); }, seq[i][0]); })(0);
-  function aim(px,py){ if (!free) return; var r = E.getBoundingClientRect();
-    var dx = (px-(r.left+r.width/2))/(innerWidth*.5), dy = (py-(r.top+r.height/2))/(innerHeight*.5);
-    look(Math.max(-1,Math.min(1,dx)), Math.max(-1,Math.min(1,dy))); }
-  addEventListener('pointermove', function(e){ aim(e.clientX,e.clientY); });
-  addEventListener('pointerdown', function(e){ aim(e.clientX,e.clientY); });
-  (function idle(){ setTimeout(function(){ if (free && Math.random()<.5) look((Math.random()-.5)*1.4,(Math.random()-.4)*.8); blink(); idle(); }, 2200+Math.random()*2200); })();
-  document.querySelectorAll('.btn').forEach(function(b){ b.addEventListener('click', function(){ var r=b.getBoundingClientRect(); free=true; aim(r.left+r.width/2,r.top+r.height/2); E.classList.add('wide'); setTimeout(function(){E.classList.remove('wide');},700); }); });
+  /* ---- eyes: they follow the finger and have moods ---- */
+  var E = document.getElementById('eyes'), EY = E.querySelectorAll('.eye'), irises = E.querySelectorAll('.iris'), tops = E.querySelectorAll('.lid.top'), bots = E.querySelectorAll('.lid.bot');
+  var cur = {x:0,y:0}, base = [0,0], free = false, lastTouch = Date.now(), asleep = false, moodT = 0;
+  S.look = [{x:0,y:0},{x:0,y:0}]; S.shut = [0,0]; S.tilt = 0; S.touched = false; S.finger = null;
+  S.lids = function(){ return base; }; S.blink = false; S.wide = function(){ return E.classList.contains('wide'); };
+  function look(x,y){ S.look = [{x:x,y:y},{x:x,y:y}]; }
+  function draw(t,b){ tops.forEach(function(l){ l.style.transform = 'translateY(' + (-102 + t*100) + '%)'; }); bots.forEach(function(l){ l.style.transform = 'translateY(' + (102 - b*100) + '%)'; }); }
+  function lids(t,b){ base = [t,b]; draw(t,b); }
+  function blink(){ S.blink = true; draw(1,1); setTimeout(function(){ S.blink = false; draw(base[0],base[1]); }, 120); }
+  // mood: top lid, bottom lid, tilt (+ soft, - annoyed), big eyes
+  var MOOD = { calm:[0,0,0,0], wow:[0,0,0,1], happy:[.5,.68,.3,0], cross:[.72,.42,-.5,0], sleepy:[.86,.3,.16,0], easy:[.6,.3,.3,0] };
+  function feel(m, ms){ clearTimeout(moodT); var v = MOOD[m]; lids(v[0],v[1]); S.tilt = v[2]; E.classList.toggle('wide', !!v[3]); if (ms) moodT = setTimeout(function(){ feel('calm'); }, ms); }
+  var LN = document.getElementById('line'), LN0 = LN.textContent, sayT = 0;
+  function say(s, ms){ clearTimeout(sayT); LN.style.opacity = 0; setTimeout(function(){ LN.textContent = s; LN.classList.toggle('talk', s !== LN0); LN.style.opacity = 1; }, 150); if (s !== LN0) sayT = setTimeout(function(){ say(LN0); }, ms || 1900); }
+  LN.addEventListener('animationend', function(){ LN.style.animation = 'none'; LN.style.opacity = 1; LN.style.transform = 'none'; });
+  (function loop(){ var L = S.look; cur.x += ((L[0].x+L[1].x)/2-cur.x)*.2; cur.y += ((L[0].y+L[1].y)/2-cur.y)*.2;
+    irises.forEach(function(ir){ ir.style.transform = 'translate(' + (cur.x*16).toFixed(2) + 'px,' + (cur.y*22).toFixed(2) + 'px)'; }); requestAnimationFrame(loop); })();
+  var seq = [ [300, function(){ lids(.42,.12); look(-1,.1); }], [900, function(){ look(1,.1); }], [800, function(){ look(-1,.15); }],
+    [650, function(){ look(0,0); feel('wow', 900); blink(); free = true; }] ];
+  (function run(i){ if (i>=seq.length) return; setTimeout(function(){ if (!free) seq[i][1](); run(i+1); }, seq[i][0]); })(0);
+  // each eye looks at the finger on its own, so a finger between them makes them cross
+  function aim(px,py){ S.look = [].map.call(EY, function(e){ var r = e.getBoundingClientRect(); return { x: Math.tanh((px-r.left-r.width/2)/95), y: Math.tanh((py-r.top-r.height/2)/130) }; }); }
+  function eyeAt(x,y){ for (var j=0;j<EY.length;j++){ var r = EY[j].getBoundingClientRect(); if (x>r.left-6 && x<r.right+6 && y>r.top-6 && y<r.bottom+6) return j; } return -1; }
+  var rub = 0, rx = 0, ry = 0, downEye = -1, pokes = 0, petted = 0;
+  function finger(x,y,kind){ lastTouch = Date.now(); if (!free) { free = true; feel('calm'); }
+    if (kind) S.touched = true; S.finger = kind ? { x:x, y:y } : null; aim(x,y);
+    if (asleep) { asleep = false; feel('wow', 1100); say(W.say.woke); }
+    if (kind === 'move' && eyeAt(x,y) >= 0) { rub += Math.abs(x-rx) + Math.abs(y-ry); if (rub > 200 && Date.now()-petted > 2600) { petted = Date.now(); rub = 0; S.shut = [0,0]; feel('happy', 2200); say(W.say.pet); } }
+    rx = x; ry = y; }
+  addEventListener('pointerdown', function(e){ rub = 0; rx = e.clientX; ry = e.clientY; downEye = eyeAt(rx,ry); finger(rx,ry,'down'); if (downEye >= 0) S.shut[downEye] = 1; });
+  addEventListener('pointermove', function(e){ finger(e.clientX, e.clientY, e.pointerType === 'mouse' && !e.buttons ? '' : 'move'); if (rub > 24) S.shut = [0,0]; }, { passive:true });
+  addEventListener('touchmove', function(e){ finger(e.touches[0].clientX, e.touches[0].clientY, 'drag'); }, { passive:true });
+  function lift(e){ if (downEye >= 0 && e.type === 'pointerup' && rub <= 24) { var j = downEye; S.shut[j] = 1; feel('cross', 1300); say(W.say.poke[Math.min(pokes++, 2)]); setTimeout(function(){ S.shut[j] = 0; }, 420); } else S.shut = [0,0]; downEye = -1; if (e.type === 'pointerup') S.finger = null; }
+  addEventListener('pointerup', lift); addEventListener('pointercancel', lift); addEventListener('touchend', function(){ S.finger = null; }); addEventListener('touchcancel', function(){ S.finger = null; });
+  (function idle(){ setTimeout(function(){ var q = Date.now() - lastTouch;
+    if (free && !S.finger) { if (q > 16000 && !asleep) { asleep = true; look(0,.5); feel('sleepy'); say(W.say.sleep, 9e8); } else if (!asleep && q > 2500 && Math.random()<.6) look((Math.random()-.5)*1.4,(Math.random()-.4)*.8); }
+    if (!asleep) blink(); idle(); }, 2200+Math.random()*2200); })();
+  // the barbell: drag it to spin it, tap it to make it jump
+  var B3 = document.getElementById('bar3d'), bd = null; S.bar = { held:false, turn:0, v:0, tap:0 };
+  B3.addEventListener('pointerdown', function(e){ bd = { x:e.clientX, x0:e.clientX, t:e.timeStamp }; S.bar.held = true; S.bar.v = 0; try { B3.setPointerCapture(e.pointerId); } catch(x){} });
+  B3.addEventListener('pointermove', function(e){ if (!bd) return; var dx = e.clientX - bd.x, dt = Math.max(1, e.timeStamp - bd.t); S.bar.turn += dx*.014; S.bar.v = S.bar.v*.5 + .5*dx*.014/dt*1000; bd.x = e.clientX; bd.t = e.timeStamp; });
+  function letGo(e){ if (!bd) return; if (e.type === 'pointerup' && Math.abs(e.clientX - bd.x0) < 6) S.bar.tap++; else if (Math.abs(S.bar.v) > 9) { feel('easy', 2000); say(W.say.dizzy); var a = 0, iv = setInterval(function(){ a += .55; look(Math.cos(a)*.8, Math.sin(a)*.8); if (a > 16) { clearInterval(iv); look(0,0); } }, 45); } else if (e.timeStamp - bd.t > 90) S.bar.v = 0; bd = null; S.bar.held = false; }
+  B3.addEventListener('pointerup', letGo); B3.addEventListener('pointercancel', letGo);
+  S.react = function(what, x){ if (what === 'hold') { lids(0, x*.3); S.tilt = x*.2; E.classList.toggle('wide', x > .3); } else if (what === 'back') { feel('easy', 1500); say(W.say.back); } else { feel('happy', 1800); say(W.say.go); } };
+  addEventListener('pageshow', function(e){ if (e.persisted) { S.press = null; S.finger = null; feel('wow', 1300); say(W.say.again); } });
 
   var cv = document.getElementById('fx'), cx = cv.getContext('2d'), P = [], dpr = Math.min(window.devicePixelRatio||1, 2), raf = 0;
   function size(){ cv.width = innerWidth*dpr; cv.height = innerHeight*dpr; cx.setTransform(dpr,0,0,dpr,0,0); }
