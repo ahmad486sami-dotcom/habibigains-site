@@ -43,11 +43,11 @@ function start() {
   const words = [], geos = {};
   function glyph(ch) {
     if (geos[ch]) return geos[ch];
-    const sp = new ShapePath(); FONT.g[ch].p.forEach(([o, ...a]) => { a = a.map((v) => v / FONT.u); if (o === 'M') sp.moveTo(...a); else if (o === 'L') sp.lineTo(...a); else if (o === 'Q') sp.quadraticCurveTo(...a); else sp.bezierCurveTo(...a); });
+    const ag = FONT.ar[ch], sp = new ShapePath(); (ag || FONT.g[ch]).p.forEach(([o, ...a]) => { a = a.map((v) => v / FONT.u); if (o === 'M') sp.moveTo(...a); else if (o === 'L') sp.lineTo(...a); else if (o === 'Q') sp.quadraticCurveTo(...a); else sp.bezierCurveTo(...a); });
     const g = new ExtrudeGeometry(sp.toShapes(false), { depth: 0.17, curveSegments: 9, bevelEnabled: true, bevelThickness: 0.022, bevelSize: 0.012, bevelOffset: -0.008, bevelSegments: 4 });
-    g.translate(-FONT.g[ch].w / FONT.u / 2, -FONT.cap / FONT.u / 2, -0.17); return (geos[ch] = g);
+    g.translate(ag ? -ag.cx / FONT.u : -FONT.g[ch].w / FONT.u / 2, ag ? -0.27 : -FONT.cap / FONT.u / 2, -0.17); return (geos[ch] = g);
   }
-  if (!S.ar) S.goal.forEach((line, li) => [...line].forEach((ch, ci) => { if (ch === ' ') return; const m = add(scene, glyph(ch), wordM); words.push({ m, li, ci, ch, s: spring(still ? 1 : 0, 120, 13), at: 0.15 + (li * 4 + ci) * 0.045 }); }));
+  S.goal.forEach((line, li) => (S.ar ? [line] : [...line]).forEach((ch, ci) => { if (ch === ' ') return; const m = add(scene, glyph(ch), wordM); words.push({ m, li, ci, ch, s: spring(still ? 1 : 0, 120, 13), at: 0.15 + (S.ar ? li * 4 : li * 4 + ci) * 0.045 }); }));
 
   // ── barbell ──
   const bar = new Group(); scene.add(bar);
@@ -98,7 +98,7 @@ function start() {
     const at = (e) => { const w = e.offsetWidth, h = e.offsetHeight; let x = w / 2, y = h / 2, q = e; while (q && q !== box) { x += q.offsetLeft; y += q.offsetTop; q = q.offsetParent; } return { x: x - box.offsetWidth / 2, y: H / 2 - y, w, h }; };
     L.eyes = [...document.querySelectorAll('.eye')].map(at); L.bar = at($('bar3d')); sw.forEach((s) => { const p = at(s.slot); s.p = p; buildSwitch(s, p.w, p.h); });
     const fs = parseFloat(getComputedStyle($('goal')).fontSize), ls = -0.045, spans = [...document.querySelectorAll('.goal .base span')].map(at), wOf = (ch) => (ch === ' ' ? 0.235 : FONT.g[ch].w / FONT.u) + ls;
-    L.fs = fs; words.forEach((q) => { const line = S.goal[q.li], tot = [...line].reduce((a, c) => a + wOf(c), 0) - ls; let x = -tot / 2; for (let i = 0; i < q.ci; i++) x += wOf(line[i]); q.x = (x + (wOf(q.ch) - ls) / 2) * fs + spans[q.li].x; q.y = spans[q.li].y; });
+    L.fs = fs; words.forEach((q) => { if (S.ar) { q.x = spans[q.li].x; q.y = spans[q.li].y; return; } const line = S.goal[q.li], tot = [...line].reduce((a, c) => a + wOf(c), 0) - ls; let x = -tot / 2; for (let i = 0; i < q.ci; i++) x += wOf(line[i]); q.x = (x + (wOf(q.ch) - ls) / 2) * fs + spans[q.li].x; q.y = spans[q.li].y; });
     L.goal = at($('goal'));
   }
   const lvl = spring(0, 26, 6);

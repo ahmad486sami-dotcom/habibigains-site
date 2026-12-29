@@ -51,8 +51,10 @@ var LINKS = {
   @keyframes wave{to{background-position:160px calc(100% - var(--h,0px) + 1px),0 100%}}
   .why{margin-top:14px;min-height:2.8em;font-size:17px;line-height:1.4;font-weight:500;color:var(--muted);text-wrap:balance;opacity:0;animation:in .6s .75s cubic-bezier(.2,.8,.2,1) forwards}
   #gl{position:absolute;left:50%;top:0;width:100vw;max-width:560px;transform:translateX(-50%);z-index:0;pointer-events:none;opacity:0;transition:opacity .5s} .gl #gl{opacity:1}
-  .wrap>*:not(#gl){position:relative;z-index:1}
-  .gl .eyes{visibility:hidden} .gl[lang=en] .goal{color:transparent;-webkit-text-fill-color:transparent} .gl[lang=en] .goal .fill{visibility:hidden}
+  .wrap>*:not(#gl):not(#lang){position:relative;z-index:1}
+  #lang{position:absolute;top:-10px;inset-inline-end:-4px;z-index:3;min-width:44px;height:44px;padding:0 14px;border:0;border-radius:22px;background:#1C1C21;color:#fff;font:600 15px Inter,Alexandria,sans-serif;cursor:pointer;touch-action:manipulation} #lang:active{background:#2B2B31} #lang:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  body{transition:opacity .2s} body.bye{opacity:0}
+  .gl .eyes{visibility:hidden} .gl .goal{color:transparent;-webkit-text-fill-color:transparent} .gl .goal .fill{visibility:hidden}
   #bar3d{width:100%;height:0} .gl #bar3d{height:min(50vw,210px)}
   .btns{width:100%;margin-top:22px}
   .btn{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:84px;color:var(--text);text-decoration:none;text-align:start;font-weight:700;font-size:20px;opacity:0;transform:translateY(14px);animation:in .55s cubic-bezier(.2,.8,.2,1) forwards;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -76,6 +78,7 @@ var LINKS = {
 <canvas id="fx" aria-hidden="true"></canvas>
 <main class="wrap">
   <canvas id="gl" aria-hidden="true"></canvas>
+  <button id="lang" type="button"></button>
   <div class="eyes" id="eyes" aria-hidden="true">
     <div class="eye"><div class="iris"><div class="pupil"></div><i class="hl"></i><i class="hl2"></i></div><div class="lid top"></div><div class="lid bot"></div></div>
     <div class="eye"><div class="iris"><div class="pupil"></div><i class="hl"></i><i class="hl2"></i></div><div class="lid top"></div><div class="lid bot"></div></div>
@@ -91,11 +94,13 @@ var LINKS = {
   </div>
   <div class="foot">Habibi Gains</div>
 </main>
-<script src="/s/3d.js?v=8a54697f" defer></script>
+<script src="/s/3d.js?v=2ba592e8" defer></script>
 <script>
 (function(){
   /* ===== THE WORDS (English, then Arabic for phones set to Arabic) ===== */
-  var AR = /^ar/i.test(navigator.language || ''), ANDROID = /Android/i.test(navigator.userAgent);
+  var PICK = null; try { PICK = localStorage.getItem('hg_s_lang'); } catch(e){}
+  // the person's own choice first, then the phone's language
+  var AR = PICK ? PICK === 'ar' : /^ar/i.test(navigator.language || ''), ANDROID = /Android/i.test(navigator.userAgent);
   var W = AR ? {
     lines: ["جريء، تسوي سكان لتيشيرت واحد ما تعرفه 😭", "يعني التيشيرت طلع يستاهل 🙌"],
     goal: ["ساعدني", "أوصل", "هدفي"],
@@ -108,6 +113,8 @@ var LINKS = {
     appstore: ["Download the app", ANDROID ? "iPhone only for now" : "Free on the App Store"], instagram: ["Follow my Instagram", "@habibigains.app"], tiktok: ["Follow my TikTok", "@habibigains.app"]
   };
   /* ===================================================================== */
+  var LB = document.getElementById('lang'); LB.textContent = AR ? 'English' : 'عربي'; LB.lang = AR ? 'en' : 'ar';
+  LB.addEventListener('click', function(){ try { localStorage.setItem('hg_s_lang', AR ? 'en' : 'ar'); } catch(e){} document.body.classList.add('bye'); setTimeout(function(){ location.reload(); }, 220); });
   if (AR) { document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl'; }
   var last = -1; try { last = +localStorage.getItem('hg_s_last'); } catch(e){}
   var i; do { i = Math.floor(Math.random()*W.lines.length); } while (W.lines.length > 1 && i === last);
