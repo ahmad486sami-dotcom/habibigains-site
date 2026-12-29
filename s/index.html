@@ -123,7 +123,7 @@ var LINKS = {
 
   /* Counts scans for the owner's Control room: a random number per phone, nothing about the person.
      Open /s/#me once on your own phone and it is never counted (undo with /s/#notme). */
-  var ME = false; try { if (location.hash === '#me') localStorage.setItem('hg_s_me', '1'); if (location.hash === '#notme') localStorage.removeItem('hg_s_me'); ME = !!localStorage.getItem('hg_s_me'); } catch(e){}
+  var ME = false; try { if (location.hash === '#me') localStorage.setItem('hg_s_skip', '1'); if (location.hash === '#notme') localStorage.removeItem('hg_s_skip'); ME = !!localStorage.getItem('hg_s_skip'); } catch(e){}
   var VID = null; try { VID = localStorage.getItem('hg_s_id'); if (!VID) { VID = crypto.randomUUID(); localStorage.setItem('hg_s_id', VID); } } catch(e){ try { VID = crypto.randomUUID(); } catch(x){} }
   function hit(what){
     if (ME || !VID) return;
