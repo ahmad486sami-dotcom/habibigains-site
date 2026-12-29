@@ -94,7 +94,7 @@ var LINKS = {
   </div>
   <div class="foot">Habibi Gains</div>
 </main>
-<script src="/s/3d.js?v=35b1ad53" defer></script>
+<script src="/s/3d.js?v=26c8c40b" defer></script>
 <script>
 (function(){
   /* ===== THE WORDS (English, then Arabic for phones set to Arabic) ===== */
@@ -102,13 +102,13 @@ var LINKS = {
   // the person's own choice first, then the phone's language
   var AR = PICK ? PICK === 'ar' : /^ar/i.test(navigator.language || ''), ANDROID = /Android/i.test(navigator.userAgent);
   var W = AR ? {
-    lines: ["تسوي سكان لناس ما تعرفهم"],
-    goal: ["هاه", "شفتك"],
+    lines: ["تسوي سكان لناس ما تعرفهم", "جذي تبدأ السالفة"],
+    goals: [["هاه", "شفتك"], ["فضولي", "ها؟"]],
     why: ["دامك هني، حمّل البار. ٣ ضغطات ويمتلي.", "أول وزن ركب. كمّل.", "باقي وحدة. لا توقف الحين 👀", "البار كامل. انت أقوى مما توقعت 🫡"],
     appstore: ["حمّل التطبيق", ANDROID ? "للآيفون بس حالياً" : "مجاني على App Store"], instagram: ["تابع Instagram حقي", "@habibigains.app"], tiktok: ["تابع TikTok حقي", "@habibigains.app"]
   } : {
-    lines: ["scanning random people"],
-    goal: ["OH I", "SEE YOU"],
+    lines: ["scanning random people", "that's how it starts"],
+    goals: [["OH I", "SEE YOU"], ["CURIOUS", "HUH"]],
     why: ["Since you're here, load the bar. Three taps and it's full.", "First plate's on. Keep going.", "One more. Don't quit now 👀", "Full bar. You're stronger than you look 🫡"],
     appstore: ["Download the app", ANDROID ? "iPhone only for now" : "Free on the App Store"], instagram: ["Follow my Instagram", "@habibigains.app"], tiktok: ["Follow my TikTok", "@habibigains.app"]
   };
@@ -119,7 +119,7 @@ var LINKS = {
   var last = -1; try { last = +localStorage.getItem('hg_s_last'); } catch(e){}
   var i; do { i = Math.floor(Math.random()*W.lines.length); } while (W.lines.length > 1 && i === last);
   try { localStorage.setItem('hg_s_last', i); } catch(e){}
-  document.getElementById('line').textContent = W.lines[i];
+  document.getElementById('line').textContent = W.lines[i]; W.goal = W.goals[i]; // the big words and the small line go together
 
   /* Counts scans for the owner's Control room: a random number per phone, nothing about the person.
      Open /s/#me once on your own phone and it is never counted (undo with /s/#notme). */
