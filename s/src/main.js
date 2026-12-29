@@ -102,7 +102,7 @@ function start() {
     L.goal = at($('goal'));
   }
   const lvl = spring(0, 26, 6);
-  function goalLevel(n) { const g = L.goal, b = g.y - g.h / 2 - 8; return b + (g.h + 26) * [0.07, 0.3, 0.54, 0.78, 1.12][n]; }
+  function goalLevel(n) { const g = L.goal, b = g.y - g.h / 2 - 8; return b + (g.h + 26) * [0.07, 0.42, 0.76, 1.12][n]; }
 
   let px = 0, py = 0, last = 0, t = 0, n0 = -1;
   addEventListener('pointermove', (e) => { px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1; }, { passive: true });
@@ -115,11 +115,11 @@ function start() {
     // words
     yaw.to = px * 0.22; pitch.to = py * 0.1; yaw.step(d); pitch.step(d);
     words.forEach((w) => { if (t > w.at) w.s.to = 1; const s = w.s.step(d); w.m.visible = s > 0.02; w.m.scale.setScalar(L.fs * Math.max(0.01, s)); w.m.position.set(w.x, w.y - (1 - s) * 60, 0); w.m.rotation.set((1 - s) * -1.5 - 0.2 + pitch.x * 0.5, -0.13 + yaw.x + (still ? 0 : Math.sin(t * 0.9 + w.x * 0.012) * 0.09), 0); });
-    if (n !== n0) { if (n0 < 0) lvl.x = still ? goalLevel(n) : L.goal.y - L.goal.h / 2 - 40; lvl.to = goalLevel(n); if (n === 4) lift.v += n0 < 0 ? 0 : 5; n0 = n; }
+    if (n !== n0) { if (n0 < 0) lvl.x = still ? goalLevel(n) : L.goal.y - L.goal.h / 2 - 40; lvl.to = goalLevel(n); if (n === S.total) lift.v += n0 < 0 ? 0 : 5; n0 = n; }
     lvl.to = goalLevel(n); fill.h.value = still ? lvl.to : lvl.step(d); fill.t.value = still ? 0 : t;
     // plates fly on, one per switch, and shake the bar when they land
     S.order.forEach((k, i) => { const p = plates[i], on = !!S.done[k]; if (on !== p.on) { p.on = on; p.s.to = on ? 1 : 0; if (n0 >= 0 && t < 0.2) p.s.x = on ? 1 : 0; p.hit = false; } const s = still ? p.s.to : p.s.step(d); p.g.visible = s > 0.01; const sd = Math.sign(p.x); p.g.position.set(p.x + sd * (1 - s) * 260, (1 - Math.min(1, s)) * 50, (1 - Math.min(1, s)) * 120); p.g.rotation.x = (1 - s) * 7; if (on && !p.hit && s > 0.97) { p.hit = true; if (t > 0.6) hit.v += sd * 1.5; } });
-    lift.to = n === 4 ? 1 : 0; const lf = still ? lift.to : lift.step(d), ht = hit.step(d), B = L.bar;
+    lift.to = n === S.total ? 1 : 0; const lf = still ? lift.to : lift.step(d), ht = hit.step(d), B = L.bar;
     bar.position.set(B.x, B.y + lf * 12 + (still ? 0 : Math.sin(t * 1.3) * 3), 0); bar.scale.setScalar(Math.min(1.12, W / 393) * 1.04); bar.rotation.set(0.16 + pitch.x * 0.8 - lf * 0.05, -0.5 + yaw.x * 1.5 + (still ? 0 : Math.sin(t * 0.55) * 0.12), 0.05 + ht * 0.1);
     // switches
     sw.forEach((o) => {

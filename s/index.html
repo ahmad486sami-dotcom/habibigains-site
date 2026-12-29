@@ -14,7 +14,6 @@
 /* ===== EDIT YOUR LINKS HERE (between the quotes), then Commit ===== */
 var LINKS = {
   appstore:  "https://apps.apple.com/app/id6832190443",
-  website:   "https://habibigains.store/",
   instagram: "https://www.instagram.com/habibigains.app/",
   tiktok:    "https://www.tiktok.com/@habibigains.app"
 };
@@ -87,13 +86,12 @@ var LINKS = {
   <p class="why" id="why" aria-live="polite"></p>
   <div class="btns">
     <a class="btn main" data-k="appstore"><span class="t"></span><span class="sw"><i></i></span></a>
-    <a class="btn" data-k="website"><span class="t"></span><span class="sw"><i></i></span></a>
     <a class="btn" data-k="instagram"><span class="t"></span><span class="sw"><i></i></span></a>
     <a class="btn" data-k="tiktok"><span class="t"></span><span class="sw"><i></i></span></a>
   </div>
   <div class="foot">Habibi Gains</div>
 </main>
-<script src="/s/3d.js?v=d2ee6dfc" defer></script>
+<script src="/s/3d.js?v=8a54697f" defer></script>
 <script>
 (function(){
   /* ===== THE WORDS (English, then Arabic for phones set to Arabic) ===== */
@@ -101,13 +99,13 @@ var LINKS = {
   var W = AR ? {
     lines: ["جريء، تسوي سكان لتيشيرت واحد ما تعرفه 😭", "يعني التيشيرت طلع يستاهل 🙌"],
     goal: ["ساعدني", "أوصل", "هدفي"],
-    why: ["سويت تطبيق، وألبسه على ظهري لين الكل يعرفه.", "وحدة خلصت. كمّل، نقدر نوصل.", "نص الطريق. ما توقعت توصل هني.", "باقي وحدة بس 👀", "وصلنا. انت أسطورة 🫡"],
-    appstore: ["حمّل Habibi Gains", ANDROID ? "للآيفون بس حالياً" : "مجاني على App Store"], website: ["شوف الموقع", "habibigains.store"], instagram: ["تابع على Instagram", "@habibigains.app"], tiktok: ["تابع على TikTok", "@habibigains.app"]
+    why: ["سويت تطبيق، وألبسه على ظهري لين الكل يعرفه.", "وحدة خلصت. كمّل، نقدر نوصل.", "باقي وحدة بس 👀", "وصلنا. انت أسطورة 🫡"],
+    appstore: ["حمّل التطبيق", ANDROID ? "للآيفون بس حالياً" : "مجاني على App Store"], instagram: ["تابع Instagram حقي", "@habibigains.app"], tiktok: ["تابع TikTok حقي", "@habibigains.app"]
   } : {
     lines: ["You're bold for scanning a stranger's shirt 😭", "Ok so this shirt was worth it 🙌"],
     goal: ["HELP ME", "REACH", "MY GOAL"],
-    why: ["I made an app, and I'm wearing it on my back until everyone knows it.", "One down. Keep going, we can make it.", "Halfway. I didn't think you'd get this far.", "Just one left 👀", "We made it. You're a legend 🫡"],
-    appstore: ["Get Habibi Gains", ANDROID ? "iPhone only for now" : "Free on the App Store"], website: ["See the website", "habibigains.store"], instagram: ["Follow on Instagram", "@habibigains.app"], tiktok: ["Follow on TikTok", "@habibigains.app"]
+    why: ["I made an app, and I'm wearing it on my back until everyone knows it.", "One down. Keep going, we can make it.", "Just one left 👀", "We made it. You're a legend 🫡"],
+    appstore: ["Download the app", ANDROID ? "iPhone only for now" : "Free on the App Store"], instagram: ["Follow my Instagram", "@habibigains.app"], tiktok: ["Follow my TikTok", "@habibigains.app"]
   };
   /* ===================================================================== */
   if (AR) { document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl'; }
@@ -121,13 +119,13 @@ var LINKS = {
   var done = {}; try { done = JSON.parse(localStorage.getItem('hg_s_done') || '{}'); } catch(e){}
   var btns = document.querySelectorAll('.btn');
   // shared with the 3D layer (3d.js)
-  var S = window.SHIRT = { ar: AR, goal: W.goal, done: done, order: ['appstore','website','instagram','tiktok'], press: null, count: count, fit: function(){ fit(); level(); },
-    icons: { appstore: "M2 10h2v4H2zM4.6 7.2h3v9.6h-3zM8.2 10.8h7.6v2.4H8.2zM16.4 7.2h3v9.6h-3zM20 10h2v4h-2z", website: "~M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM4.3 12h15.4M12 4c-5 5-5 11 0 16M12 4c5 5 5 11 0 16", instagram: "~M8.2 4.6h7.6a3.6 3.6 0 0 1 3.6 3.6v7.6a3.6 3.6 0 0 1-3.6 3.6H8.2a3.6 3.6 0 0 1-3.6-3.6V8.2a3.6 3.6 0 0 1 3.6-3.6zM12 8.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zM16.3 7.6v.1", tiktok: "M18.6 8.3a4.3 4.3 0 0 1-3.4-3.8V4.3h-2.9v11.2a2.5 2.5 0 1 1-1.8-2.4v-3a5.4 5.4 0 1 0 4.7 5.4V10a7 7 0 0 0 4 1.2V8.3z" } };
+  var S = window.SHIRT = { ar: AR, goal: W.goal, done: done, order: ['appstore','instagram','tiktok','tiktok'], total: 3, press: null, count: count, fit: function(){ fit(); level(); },
+    icons: { appstore: "M2 10h2v4H2zM4.6 7.2h3v9.6h-3zM8.2 10.8h7.6v2.4H8.2zM16.4 7.2h3v9.6h-3zM20 10h2v4h-2z", instagram: "~M8.2 4.6h7.6a3.6 3.6 0 0 1 3.6 3.6v7.6a3.6 3.6 0 0 1-3.6 3.6H8.2a3.6 3.6 0 0 1-3.6-3.6V8.2a3.6 3.6 0 0 1 3.6-3.6zM12 8.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zM16.3 7.6v.1", tiktok: "M18.6 8.3a4.3 4.3 0 0 1-3.4-3.8V4.3h-2.9v11.2a2.5 2.5 0 1 1-1.8-2.4v-3a5.4 5.4 0 1 0 4.7 5.4V10a7 7 0 0 0 4 1.2V8.3z" } };
   function count(){ return Object.keys(LINKS).filter(function(k){ return done[k]; }).length; }
   // the big words always fill the width exactly, whatever the phone or font
   function fit(){ goal.style.fontSize = '100px'; var w = 0; goal.querySelectorAll('.base span').forEach(function(x){ x.style.display = 'inline-block'; w = Math.max(w, x.offsetWidth); x.style.display = ''; });
     goal.style.fontSize = Math.min(AR ? 66 : 120, 100 * (goal.clientWidth - 14) / w) + 'px'; }
-  function level(){ fit(); var n = count(); fill.style.setProperty('--h', Math.round(goal.offsetHeight * [.07,.3,.54,.78,1.15][n]) + 'px'); why.textContent = W.why[n]; }
+  function level(){ fit(); var n = count(); fill.style.setProperty('--h', Math.round(goal.offsetHeight * [.07,.42,.76,1.15][n]) + 'px'); why.textContent = W.why[n]; }
   btns.forEach(function(b){
     var k = b.getAttribute('data-k'), t = b.querySelector('.t'), sm = document.createElement('small');
     b.href = LINKS[k]; t.textContent = W[k][0]; sm.textContent = '\u2068' + (W[k][1][0] === '@' ? '\u200E' : '') + W[k][1] + '\u2069'; t.appendChild(sm);
@@ -136,7 +134,7 @@ var LINKS = {
     b.addEventListener('click', function(e){
       var fresh = !done[k]; done[k] = 1; b.classList.add('done');
       try { localStorage.setItem('hg_s_done', JSON.stringify(done)); } catch(x){}
-      level(); if (fresh && navigator.vibrate) navigator.vibrate(15); if (fresh && count() === 4) burst(null, 180);
+      level(); if (fresh && navigator.vibrate) navigator.vibrate(15); if (fresh && count() === 3) burst(null, 180);
       // the switch gets half a second to roll across, then the link opens
       if (fresh && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); setTimeout(function(){ location.href = LINKS[k]; }, 620); }
     });
