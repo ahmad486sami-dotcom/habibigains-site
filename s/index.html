@@ -39,9 +39,9 @@ var LINKS = {
   .lid{position:absolute;left:-10%;width:120%;height:58%;background:linear-gradient(#0A0B0D,#16181c);transition:transform .09s ease-in;will-change:transform}
   .lid.top{top:0;transform:translateY(-102%);border-radius:0 0 50% 50%/0 0 36% 36%;box-shadow:0 3px 0 #000,0 6px 10px rgba(0,0,0,.35)}
   .lid.bot{bottom:0;transform:translateY(102%);border-radius:50% 50% 0 0/36% 36% 0 0;box-shadow:0 -2px 0 #000}
-  .line{text-wrap:balance;font-family:Big,Inter,sans-serif;font-weight:800;font-size:30px;line-height:1.08;letter-spacing:-.02em;margin:18px 0 0;min-height:2.2em;opacity:0;transform:translateY(10px);animation:in .6s .25s cubic-bezier(.2,.8,.2,1) forwards}
+  .line{text-wrap:balance;font-family:Big,Inter,sans-serif;font-weight:800;font-size:28px;line-height:1.12;letter-spacing:-.02em;margin:12px 0 0;opacity:0;transform:translateY(10px);animation:in .6s .25s cubic-bezier(.2,.8,.2,1) forwards}
   @keyframes in{to{opacity:1;transform:none}}
-  /* the goal: white words that fill with orange, one step per link */
+  /* the headline: white words that fill with orange, one step per link */
   .goal{position:relative;width:100%;margin-top:20px;font-family:Big,Alexandria,sans-serif;font-weight:800;font-size:20vw;line-height:.88;letter-spacing:-.045em;opacity:0;transform:translateY(16px);animation:in .7s .5s cubic-bezier(.2,.8,.2,1) forwards}
   .goal span{display:block;white-space:nowrap}
   .goal .fill{position:absolute;inset:0 -.1em;padding:0 .1em .12em;margin-bottom:-.12em;color:transparent;-webkit-background-clip:text;background-clip:text;background-repeat:repeat-x,no-repeat;
@@ -83,8 +83,8 @@ var LINKS = {
     <div class="eye"><div class="iris"><div class="pupil"></div><i class="hl"></i><i class="hl2"></i></div><div class="lid top"></div><div class="lid bot"></div></div>
     <div class="eye"><div class="iris"><div class="pupil"></div><i class="hl"></i><i class="hl2"></i></div><div class="lid top"></div><div class="lid bot"></div></div>
   </div>
-  <h1 class="line" id="line"></h1>
-  <h2 class="goal" id="goal"><span class="base"></span><span class="fill" id="fill" aria-hidden="true"></span></h2>
+  <h1 class="goal" id="goal"><span class="base"></span><span class="fill" id="fill" aria-hidden="true"></span></h1>
+  <p class="line" id="line"></p>
   <div id="bar3d" aria-hidden="true"></div>
   <p class="why" id="why" aria-live="polite"></p>
   <div class="btns">
@@ -94,7 +94,7 @@ var LINKS = {
   </div>
   <div class="foot">Habibi Gains</div>
 </main>
-<script src="/s/3d.js?v=2ba592e8" defer></script>
+<script src="/s/3d.js?v=35b1ad53" defer></script>
 <script>
 (function(){
   /* ===== THE WORDS (English, then Arabic for phones set to Arabic) ===== */
@@ -102,14 +102,14 @@ var LINKS = {
   // the person's own choice first, then the phone's language
   var AR = PICK ? PICK === 'ar' : /^ar/i.test(navigator.language || ''), ANDROID = /Android/i.test(navigator.userAgent);
   var W = AR ? {
-    lines: ["جريء، تسوي سكان لتيشيرت واحد ما تعرفه 😭", "يعني التيشيرت طلع يستاهل 🙌"],
-    goal: ["ساعدني", "أوصل", "هدفي"],
-    why: ["سويت تطبيق، وألبسه على ظهري لين الكل يعرفه.", "وحدة خلصت. كمّل، نقدر نوصل.", "باقي وحدة بس 👀", "وصلنا. انت أسطورة 🫡"],
+    lines: ["تسوي سكان لناس ما تعرفهم"],
+    goal: ["هاه", "شفتك"],
+    why: ["دامك هني، حمّل البار. ٣ ضغطات ويمتلي.", "أول وزن ركب. كمّل.", "باقي وحدة. لا توقف الحين 👀", "البار كامل. انت أقوى مما توقعت 🫡"],
     appstore: ["حمّل التطبيق", ANDROID ? "للآيفون بس حالياً" : "مجاني على App Store"], instagram: ["تابع Instagram حقي", "@habibigains.app"], tiktok: ["تابع TikTok حقي", "@habibigains.app"]
   } : {
-    lines: ["You're bold for scanning a stranger's shirt 😭", "Ok so this shirt was worth it 🙌"],
-    goal: ["HELP ME", "REACH", "MY GOAL"],
-    why: ["I made an app, and I'm wearing it on my back until everyone knows it.", "One down. Keep going, we can make it.", "Just one left 👀", "We made it. You're a legend 🫡"],
+    lines: ["scanning random people"],
+    goal: ["OH I", "SEE YOU"],
+    why: ["Since you're here, load the bar. Three taps and it's full.", "First plate's on. Keep going.", "One more. Don't quit now 👀", "Full bar. You're stronger than you look 🫡"],
     appstore: ["Download the app", ANDROID ? "iPhone only for now" : "Free on the App Store"], instagram: ["Follow my Instagram", "@habibigains.app"], tiktok: ["Follow my TikTok", "@habibigains.app"]
   };
   /* ===================================================================== */
@@ -142,7 +142,7 @@ var LINKS = {
   function count(){ return Object.keys(LINKS).filter(function(k){ return done[k]; }).length; }
   // the big words always fill the width exactly, whatever the phone or font
   function fit(){ goal.style.fontSize = '100px'; var w = 0; goal.querySelectorAll('.base span').forEach(function(x){ x.style.display = 'inline-block'; w = Math.max(w, x.offsetWidth); x.style.display = ''; });
-    goal.style.fontSize = Math.min(AR ? 66 : 120, 100 * (goal.clientWidth - 14) / w) + 'px'; }
+    goal.style.fontSize = Math.min(AR ? 92 : 120, 100 * (goal.clientWidth - 14) / w) + 'px'; }
   function level(){ fit(); var n = count(); fill.style.setProperty('--h', Math.round(goal.offsetHeight * [.07,.42,.76,1.15][n]) + 'px'); why.textContent = W.why[n]; }
   btns.forEach(function(b){
     var k = b.getAttribute('data-k'), t = b.querySelector('.t'), sm = document.createElement('small');

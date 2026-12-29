@@ -5,7 +5,7 @@ from fontTools.pens.recordingPen import DecomposingRecordingPen
 P='node_modules/@expo-google-fonts/alexandria/800ExtraBold/Alexandria_800ExtraBold.ttf'
 face=hb.Face(hb.Blob.from_file_path(P)); font=hb.Font(face); U=face.upem; k=1000/U
 tt=TTFont(P); gs=tt.getGlyphSet(); order=tt.getGlyphOrder(); out={}
-for w in ['ساعدني','أوصل','هدفي']:
+for w in ['هاه','شفتك']:
     b=hb.Buffer(); b.add_str(w); b.guess_segment_properties(); hb.shape(font,b); path=pathops.Path(); x=0
     for i,p in zip(b.glyph_infos,b.glyph_positions): gs[order[i.codepoint]].draw(TransformPen(path.getPen(glyphSet=gs),(1,0,0,1,x+p.x_offset,p.y_offset))); x+=p.x_advance
     path.simplify(fix_winding=True); x0,y0,x1,y1=path.bounds; rec=DecomposingRecordingPen(None); path.draw(rec); q=[]
