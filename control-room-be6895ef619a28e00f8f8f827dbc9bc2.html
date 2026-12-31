@@ -185,7 +185,7 @@
   var GOOD = 'rgba(61,220,151,.16)', BAD = 'rgba(255,77,109,.14)', GREY = 'rgba(255,255,255,.08)';
   async function statsTab(root) {
     root.appendChild(h('p', { class: 'muted', text: 'Loading…' }));
-    var both = await Promise.all([SB.rpc('owner_stats', { days: 14 }), SB.rpc('owner_active_days', { days: 14 }), SB.rpc('owner_shirt_stats', { days: 14 })]), r = both[0], sh = both[2].error ? null : both[2].data;
+    var both = await Promise.all([SB.rpc('owner_stats', { days: 14 }), SB.rpc('owner_active_days', { days: 14 }), SB.rpc('owner_shirt_stats', { days: 14 }), SB.rpc('owner_missing_barcodes')]), r = both[0], sh = both[2].error ? null : both[2].data;
     if (r.error) { root.replaceChildren(h('div', { class: 'card' }, [h('p', { class: 'muted', text: 'Only the owner can see this.' })])); return; }
     var d = r.data, act = both[1].error ? null : both[1].data, filter = 'all', picked = d.today;
     function stat(label, n, f, col) {
@@ -221,8 +221,11 @@
       dayBars(sh.per_day, sh.today),
       h('div', { class: 'list', style: 'margin-top:14px' }, [pair('Tapped Download the app', share(sh.app)), pair('Tapped Instagram', share(sh.instagram)), pair('Tapped TikTok', share(sh.tiktok)), pair('iPhone / Android', sh.iphone + ' / ' + sh.android)]),
       h('p', { class: 'small faint', style: 'margin-top:10px', text: 'Counts phones that open the shirt page. A tap is not always a download or a follow.' })]);
+    var mb = both[3].error ? null : both[3].data || [];
+    var missing = !mb ? null : h('div', { class: 'card' }, [h('h2', { text: 'Products people could not scan' }), h('p', { class: 'small muted', text: mb.length ? 'Most wanted first. Add these and they work for everyone.' : 'Nothing missing yet. New ones show up here by themselves.' }),
+      h('div', { class: 'list' }, mb.map(function (m) { return pair((m.name ? m.name + ' · ' : '') + m.code, m.times + (m.times === 1 ? ' scan' : ' scans') + ' · ' + m.last); }))]);
     draw(); drawDay();
-    root.replaceChildren(top, shirt, daily, h('div', { class: 'card' }, [h('h2', { text: 'New joiners, last 14 days' }), dayBars(d.per_day, d.today)]),
+    root.replaceChildren(top, shirt, ...(missing ? [missing] : []), daily, h('div', { class: 'card' }, [h('h2', { text: 'New joiners, last 14 days' }), dayBars(d.per_day, d.today)]),
       h('div', { class: 'card' }, [h('div', { class: 'row between' }, [h('h2', { text: 'People' }), h('button', { class: 'btn ghost sm', text: 'Refresh', onclick: function () { shell(); } })]), h('p', { class: 'small muted', text: 'The label is the last day they used the app.' }), list]),
       h('p', { class: 'small faint', text: 'Logged = added food, water, weight or training. Opened = only opened the app. Dubai time. Test and review accounts are left out.' }));
   }
